@@ -1,0 +1,31 @@
+/**
+ * MTS Interior Work — Site & Backend Configuration
+ *
+ * 1. Contact details: fill in your phone, email and studio address below.
+ *    Leave empty until ready; configured values render automatically on
+ *    the Enquire section and footer.
+ * 2. Backend integration: set `apiBaseUrl` (for example
+ *    'https://api.mtsinteriorwork.com/v1') to route auth, enquiries and
+ *    dashboard calls to your live server instead of local browser storage.
+ */
+window.MTS_CONFIG = {
+  brand: 'MTS Interior Work',
+  domain: 'mtsinteriorwork.com',
+
+  contact: {
+    phone: '',   // e.g. '+91 98XXX XXXXX'
+    email: '',   // e.g. 'hello@mtsinteriorwork.com'
+    address: ''  // e.g. 'Workshop & Studio, City, State'
+  },
+
+  apiBaseUrl: null,
+
+  endpoints: {
+    login: '/auth/login',
+    register: '/auth/register',
+    logout: '/auth/logout',
+    enquiries: '/enquiries',
+    dashboard: '/dashboard',
+    approveFinish: '/finishes' // POST /finishes/:id/approve
+  }
+};

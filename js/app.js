@@ -1,0 +1,756 @@
+/**
+ * MTS Interior Work — Application Controller
+ */
+(function (global) {
+  'use strict';
+
+  var ROUTES = ['home', 'login', 'register', 'dashboard'];
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  var dashState = null;
+  var currentView = 'overview';
+  var lightboxIndex = 0;
+  var lastFocusedFig = null;
+  var revealInitialized = false;
+
+  function $(sel, root) {
+    return (root || document).querySelector(sel);
+  }
+
+  function $$(sel, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(sel));
+  }
+
+  function el(tag, attrs, text) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        if (k === 'className') node.className = attrs[k];
+        else node.setAttribute(k, attrs[k]);
+      });
+    }
+    if (text !== undefined && text !== null) {
+      node.textContent = String(text);
+    }
+    return node;
+  }
+
+  function toast(message) {
+    var t = $('#toast');
+    if (!t) return;
+    t.textContent = message;
+    t.classList.add('show');
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(function () {
+      t.classList.remove('show');
+    }, 3400);
+  }
+
+  function setError(id, message) {
+    var target = document.getElementById(id);
+    if (target) target.textContent = message || '';
+  }
+
+  /* ---------- Contact Hydration ---------- */
+  function initContact() {
+    var cfg = global.MTS_CONFIG || {};
+    var c = cfg.contact || {};
+    var list = $('#contactList');
+    if (!list) return;
+
+    list.innerHTML = '';
+    var items = [
+      { label: 'Website', value: cfg.domain || 'mtsinteriorwork.com', href: 'https://' + (cfg.domain || 'mtsinteriorwork.com') },
+      c.phone ? { label: 'Phone', value: c.phone, href: 'tel:' + c.phone.replace(/\s+/g, '') } : null,
+      c.email ? { label: 'Email', value: c.email, href: 'mailto:' + c.email } : null,
+      c.address ? { label: 'Studio', value: c.address, href: null } : null
+    ].filter(Boolean);
+
+    items.forEach(function (item) {
+      var row = el('div', { className: 'contact-item' });
+      row.appendChild(el('span', { className: 'mono' }, item.label));
+      if (item.href) {
+        var link = el('a', { href: item.href }, item.value);
+        if (item.href.indexOf('https://') === 0) {
+          link.setAttribute('target', '_blank');
+          link.setAttribute('rel', 'noopener');
+        }
+        row.appendChild(link);
+      } else {
+        row.appendChild(el('span', null, item.value));
+      }
+      list.appendChild(row);
+    });
+
+    var footContact = $('#footContact');
+    if (footContact) {
+      var parts = [cfg.domain || 'mtsinteriorwork.com'];
+      if (c.phone) parts.push(c.phone);
+      if (c.email) parts.push(c.email);
+      footContact.textContent = parts.join(' · ');
+    }
+  }
+
+  /* ---------- Theme Toggle ---------- */
+  function getEffectiveTheme() {
+    var explicit = document.documentElement.getAttribute('data-theme');
+    if (explicit) return explicit;
+    return global.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function syncThemeIcon() {
+    var btn = $('#themeBtn');
+    if (!btn) return;
+    var isDark = getEffectiveTheme() === 'dark';
+    btn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+    btn.setAttribute('title', isDark ? 'Light theme' : 'Dark theme');
+    var sun = $('#iconSun');
+    var moon = $('#iconMoon');
+    if (sun && moon) {
+      sun.style.display = isDark ? 'block' : 'none';
+      moon.style.display = isDark ? 'none' : 'block';
+    }
+  }
+
+  function initTheme() {
+    try {
+      var saved = global.localStorage.getItem('mts_theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (err) {}
+
+    syncThemeIcon();
+
+    var btn = $('#themeBtn');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        var next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { global.localStorage.setItem('mts_theme', next); } catch (err) {}
+        syncThemeIcon();
+        var active = $('.route.active');
+        if (active && active.dataset.route === 'dashboard' && dashState) {
+          drawChart(dashState.areas);
+        }
+      });
+    }
+  }
+
+  /* ---------- Navigation & Hash Router ---------- */
+  function renderNavAuth() {
+    var wrap = $('#navAuth');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    if (global.MTSApi.getSession()) {
+      wrap.appendChild(el('a', { className: 'btn sm primary', href: '#dashboard' }, 'Dashboard'));
+    } else {
+      wrap.appendChild(el('a', { className: 'btn sm', href: '#login' }, 'Log in'));
+      wrap.appendChild(el('a', { className: 'btn sm primary', href: '#register' }, 'Register'));
+    }
+  }
+
+  function closeMobileMenu() {
+    var nav = $('#nav');
+    var menuBtn = $('#menuBtn');
+    if (nav) nav.classList.remove('open');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  function route() {
+    var hash = (global.location.hash || '#home').slice(1);
+    if (ROUTES.indexOf(hash) < 0) hash = 'home';
+
+    var sess = global.MTSApi.getSession();
+    if (hash === 'dashboard' && !sess) {
+      hash = 'login';
+      if (global.location.hash !== '#login') {
+        global.history.replaceState(null, '', '#login');
+      }
+    }
+    if ((hash === 'login' || hash === 'register') && sess) {
+      hash = 'dashboard';
+      global.history.replaceState(null, '', '#dashboard');
+    }
+
+    $$('.route').forEach(function (sec) {
+      sec.classList.toggle('active', sec.dataset.route === hash);
+    });
+
+    renderNavAuth();
+    closeMobileMenu();
+
+    if (hash === 'dashboard') loadDashboard();
+    if (hash === 'home') setupReveal();
+
+    global.scrollTo(0, 0);
+  }
+
+  function initNavigation() {
+    global.addEventListener('hashchange', route);
+
+    document.addEventListener('click', function (e) {
+      var jump = e.target.closest('[data-jump]');
+      if (!jump) return;
+      e.preventDefault();
+      var targetId = jump.dataset.jump;
+      var scrollTarget = function () {
+        var node = document.getElementById(targetId);
+        if (node) node.scrollIntoView({ behavior: 'smooth' });
+      };
+      if ((global.location.hash || '#home') !== '#home') {
+        global.location.hash = '#home';
+        setTimeout(scrollTarget, 120);
+      } else {
+        scrollTarget();
+      }
+      closeMobileMenu();
+    });
+
+    var menuBtn = $('#menuBtn');
+    if (menuBtn) {
+      menuBtn.addEventListener('click', function () {
+        var open = $('#nav').classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeMobileMenu();
+    });
+  }
+
+  /* ---------- Scroll Reveal & Process Line ---------- */
+  function setupReveal() {
+    if (revealInitialized) return;
+    revealInitialized = true;
+
+    var els = $$('.rv');
+    if (!('IntersectionObserver' in global)) {
+      els.forEach(function (node) { node.classList.add('in'); });
+      return;
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove('pre');
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    els.forEach(function (node) {
+      var rect = node.getBoundingClientRect();
+      if (rect.top > global.innerHeight * 0.96) {
+        node.classList.add('pre');
+        io.observe(node);
+      } else {
+        node.classList.add('in');
+      }
+    });
+
+    // Safety fallback so nothing ever stays hidden
+    setTimeout(function () {
+      els.forEach(function (node) {
+        node.classList.remove('pre');
+        node.classList.add('in');
+      });
+    }, 3800);
+  }
+
+  /* ---------- Gallery Filter & Lightbox ---------- */
+  function visibleFigures() {
+    return $$('#gal figure').filter(function (fig) { return !fig.hidden; });
+  }
+
+  function openLightbox(index) {
+    var figs = visibleFigures();
+    if (!figs.length) return;
+    lightboxIndex = (index + figs.length) % figs.length;
+    var fig = figs[lightboxIndex];
+    var img = $('img', fig);
+    var cap = $('figcaption', fig);
+
+    $('#lbImg').src = img.src;
+    $('#lbImg').alt = img.alt;
+    $('#lbCapText').textContent = cap ? cap.textContent : '';
+    $('#lbCount').textContent = (lightboxIndex + 1) + ' / ' + figs.length;
+
+    $('#lb').hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('#lbX').focus();
+  }
+
+  function closeLightbox() {
+    $('#lb').hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocusedFig && typeof lastFocusedFig.focus === 'function') {
+      lastFocusedFig.focus();
+      lastFocusedFig = null;
+    }
+  }
+
+  function initGallery() {
+    $$('.chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        $$('.chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+        var filter = chip.dataset.f;
+        $$('#gal figure').forEach(function (fig) {
+          var cats = (fig.dataset.cat || '').split(' ');
+          fig.hidden = !(filter === 'all' || cats.indexOf(filter) > -1);
+        });
+      });
+    });
+
+    var gal = $('#gal');
+    if (gal) {
+      gal.addEventListener('click', function (e) {
+        var fig = e.target.closest('figure');
+        if (!fig) return;
+        lastFocusedFig = fig;
+        openLightbox(visibleFigures().indexOf(fig));
+      });
+      gal.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          var fig = e.target.closest('figure');
+          if (!fig) return;
+          e.preventDefault();
+          lastFocusedFig = fig;
+          openLightbox(visibleFigures().indexOf(fig));
+        }
+      });
+    }
+
+    $('#lbX').addEventListener('click', closeLightbox);
+    $('#lbP').addEventListener('click', function () { openLightbox(lightboxIndex - 1); });
+    $('#lbN').addEventListener('click', function () { openLightbox(lightboxIndex + 1); });
+    $('#lb').addEventListener('click', function (e) {
+      if (e.target === e.currentTarget) closeLightbox();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if ($('#lb').hidden) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') openLightbox(lightboxIndex - 1);
+      if (e.key === 'ArrowRight') openLightbox(lightboxIndex + 1);
+    });
+  }
+
+  /* ---------- Interactive Finish Picker ---------- */
+  function initFinishPicker() {
+    var cab = $('#cab');
+    var swName = $('#swName');
+    $$('#sw button').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        $$('#sw button').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+        cab.style.setProperty('--finish', btn.dataset.c);
+        cab.style.setProperty('--cut-fill', btn.dataset.cut || 'rgba(18, 6, 14, 0.65)');
+        cab.style.setProperty('--trim-stroke', btn.dataset.trim || 'rgba(0, 0, 0, 0.38)');
+        swName.textContent = btn.dataset.n;
+      });
+    });
+  }
+
+  /* ---------- Password Show/Hide & Strength ---------- */
+  function initAuthForms() {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-toggle]');
+      if (!btn) return;
+      var input = document.getElementById(btn.dataset.toggle);
+      if (!input) return;
+      var show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.textContent = show ? 'Hide' : 'Show';
+    });
+
+    var rPass = $('#rPass');
+    if (rPass) {
+      rPass.addEventListener('input', function () {
+        var val = rPass.value;
+        var score = 0;
+        if (val.length >= 8) score++;
+        if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+        if (/\d/.test(val)) score++;
+        if (/[^A-Za-z0-9]/.test(val)) score++;
+
+        var bar = $('#strBar');
+        var label = $('#strLabel');
+        bar.style.width = (val ? score * 25 : 0) + '%';
+        bar.style.background = score < 2 ? 'var(--crit)' : score < 4 ? 'var(--warn)' : 'var(--good)';
+        var names = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+        label.textContent = val ? names[score] : '';
+      });
+    }
+
+    var regForm = $('#regForm');
+    if (regForm) {
+      regForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = $('#rName').value.trim();
+        var email = $('#rEmail').value.trim().toLowerCase();
+        var pass = $('#rPass').value;
+        var valid = true;
+
+        setError('rNameE', name.length < 2 ? (valid = false, 'Enter your full name.') : '');
+        setError('rEmailE', !EMAIL_RE.test(email) ? (valid = false, 'Enter a valid email address.') : '');
+        setError('rPassE', pass.length < 8 ? (valid = false, 'Use at least 8 characters.') : '');
+        if (!valid) return;
+
+        global.MTSApi.register(name, email, pass)
+          .then(function (sess) {
+            toast('Account created. Welcome, ' + sess.name.split(' ')[0] + '.');
+            regForm.reset();
+            $('#strBar').style.width = '0%';
+            $('#strLabel').textContent = '';
+            global.location.hash = '#dashboard';
+            route();
+          })
+          .catch(function (err) {
+            setError(err.field === 'email' ? 'rEmailE' : 'rPassE', err.message);
+          });
+      });
+    }
+
+    var loginForm = $('#loginForm');
+    if (loginForm) {
+      loginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = $('#lEmail').value.trim().toLowerCase();
+        var pass = $('#lPass').value;
+        var valid = true;
+
+        setError('lEmailE', !EMAIL_RE.test(email) ? (valid = false, 'Enter a valid email address.') : '');
+        setError('lPassE', !pass ? (valid = false, 'Enter your password.') : '');
+        if (!valid) return;
+
+        global.MTSApi.login(email, pass)
+          .then(function () {
+            toast('Logged in.');
+            loginForm.reset();
+            global.location.hash = '#dashboard';
+            route();
+          })
+          .catch(function (err) {
+            setError(err.field === 'password' ? 'lPassE' : 'lEmailE', err.message);
+          });
+      });
+    }
+
+    var demoBtn = $('#demoBtn');
+    if (demoBtn) {
+      demoBtn.addEventListener('click', function () {
+        global.MTSApi.loginSample().then(function () {
+          global.location.hash = '#dashboard';
+          route();
+        });
+      });
+    }
+  }
+
+  /* ---------- Enquiry Form ---------- */
+  function initEnquiryForm() {
+    var form = $('#enqForm');
+    if (!form) return;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = $('#eName').value.trim();
+      var phone = $('#ePhone').value.trim();
+      var digits = phone.replace(/\D/g, '');
+      var type = $('#eType').value;
+      var area = $('#eArea').value.trim();
+      var note = $('#eNote').value.trim();
+      var valid = true;
+
+      setError('eNameE', name.length < 2 ? (valid = false, 'Enter your name.') : '');
+      setError('ePhoneE', digits.length < 10 ? (valid = false, 'Enter a valid 10-digit phone number.') : '');
+      setError('eAreaE', area && !/^\d+(\.\d+)?$/.test(area) ? (valid = false, 'Enter area as a number in sq ft.') : '');
+      if (!valid) return;
+
+      var btn = $('#enqSubmit');
+      btn.disabled = true;
+
+      global.MTSApi.submitEnquiry({
+        name: name,
+        phone: phone,
+        need: type,
+        areaSqFt: area ? Number(area) : null,
+        details: note
+      }).then(function (res) {
+        var msg = res.mode === 'local'
+          ? 'Enquiry saved in this browser preview. Connect a backend in js/config.js to send live requests.'
+          : 'Enquiry sent. We will call you to schedule your site visit.';
+        $('#enqStatus').textContent = msg;
+        toast(res.mode === 'local' ? 'Saved locally (preview mode).' : 'Enquiry sent.');
+        form.reset();
+      }).catch(function (err) {
+        toast(err.message || 'Could not submit enquiry.');
+      }).finally(function () {
+        btn.disabled = false;
+      });
+    });
+  }
+
+  /* ---------- Dashboard ---------- */
+  function animateCount(selector, target, suffix, prefix, decimals) {
+    var node = $(selector);
+    if (!node) return;
+    var dec = decimals || 0;
+    var pre = prefix || '';
+    var suf = suffix || '';
+    var reduced = global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      node.textContent = pre + Number(target).toFixed(dec) + suf;
+      return;
+    }
+
+    var start = performance.now();
+    function step(now) {
+      var progress = Math.min(1, (now - start) / 780);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      node.textContent = pre + (target * eased).toFixed(dec) + suf;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function drawChart(areas) {
+    var svg = $('#chart');
+    if (!svg || !areas) return;
+
+    var W = 520, H = 250, L = 34, B = 34, T = 14;
+    var ih = H - B - T;
+    var peak = areas.reduce(function (m, a) { return Math.max(m, a.plan, a.spent); }, 0);
+    var max = Math.max(6, Math.ceil(peak / 2) * 2);
+    var stepVal = Math.max(2, Math.round(max / 3));
+    var bw = (W - L - 8) / areas.length;
+    var markup = '';
+
+    for (var v = 0; v <= max; v += stepVal) {
+      var y = T + ih - (ih * v) / max;
+      markup += '<line class="g" x1="' + L + '" x2="' + W + '" y1="' + y + '" y2="' + y + '"/>';
+      markup += '<text x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + v + '</text>';
+    }
+
+    areas.forEach(function (area, i) {
+      var x = L + i * bw + bw * 0.14;
+      var w = bw * 0.34;
+      var hp = (ih * area.plan) / max;
+      var hs = (ih * area.spent) / max;
+      markup += '<rect class="p" x="' + x + '" y="' + (T + ih - hp) + '" width="' + w + '" height="' + hp + '" rx="3"><title>' + area.name + ' planned: ' + area.plan + ' L</title></rect>';
+      markup += '<rect class="b" x="' + (x + w + 3) + '" y="' + (T + ih - hs) + '" width="' + w + '" height="' + hs + '" rx="3" style="animation-delay:' + (i * 75) + 'ms"><title>' + area.name + ' spent: ' + area.spent + ' L</title></rect>';
+      markup += '<text x="' + (x + w) + '" y="' + (H - 12) + '" text-anchor="middle">' + area.name + '</text>';
+    });
+
+    svg.innerHTML = markup;
+  }
+
+  function renderFinishes(data) {
+    var list = $('#matList');
+    if (!list) return;
+    list.innerHTML = '';
+
+    data.finishes.forEach(function (item) {
+      var li = el('li');
+      var left = el('div', { style: 'display:flex;gap:0.8rem;align-items:center;min-width:0' });
+      var swatch = el('span', { className: 'swatch' });
+      swatch.style.background = item.color;
+      var textWrap = el('div', { style: 'min-width:0' }, item.name);
+      textWrap.appendChild(el('small', null, item.detail));
+      left.appendChild(swatch);
+      left.appendChild(textWrap);
+      li.appendChild(left);
+
+      if (item.status === 'Approved') {
+        li.appendChild(el('span', { className: 'pill good' }, 'Approved'));
+      } else {
+        var btn = el('button', { className: 'btn sm primary', type: 'button', 'data-approve': item.id }, 'Approve');
+        li.appendChild(btn);
+      }
+      list.appendChild(li);
+    });
+
+    var waiting = data.finishes.filter(function (f) { return f.status !== 'Approved'; }).length;
+    $('#matCount').textContent = waiting + ' awaiting approval';
+    animateCount('#k4', waiting, '');
+  }
+
+  function renderProjects(data) {
+    var wrap = $('#projList');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+
+    data.projects.forEach(function (proj) {
+      var row = el('div', { className: 'proj' });
+      var img = el('img', { src: proj.img, alt: proj.name, width: '84', height: '84' });
+      var body = el('div');
+
+      var top = el('div', { className: 'top2' });
+      top.appendChild(el('b', null, proj.name));
+      top.appendChild(el('span', { className: 'pill ' + proj.tone }, proj.status));
+
+      var meta = el(
+        'div',
+        { className: 'mono', style: 'margin-top:0.35rem' },
+        '₹' + proj.spentUnits + ' L of ₹' + proj.budgetUnits + ' L · stage ' + (proj.stageIndex + 1) + ' of ' + data.stages.length + ': ' + data.stages[proj.stageIndex]
+      );
+
+      var bar = el('div', { className: 'bar' });
+      bar.appendChild(el('i', { 'data-w': String(proj.progressPct) }));
+
+      var stages = el('div', { className: 'stages' });
+      data.stages.forEach(function (st, idx) {
+        var step = el('div', { className: 'stage-step' + (idx <= proj.stageIndex ? ' on' : '') });
+        step.appendChild(el('span'));
+        step.appendChild(el('small', null, st));
+        stages.appendChild(step);
+      });
+
+      body.appendChild(top);
+      body.appendChild(meta);
+      body.appendChild(bar);
+      body.appendChild(stages);
+      row.appendChild(img);
+      row.appendChild(body);
+      wrap.appendChild(row);
+    });
+  }
+
+  function renderVisits(data) {
+    var tbody = $('#visitBody');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+
+    data.visits.forEach(function (v) {
+      var tr = el('tr');
+      tr.appendChild(el('td', null, v.date));
+      tr.appendChild(el('td', null, v.purpose));
+      tr.appendChild(el('td', null, v.project));
+      var tdStatus = el('td');
+      var tone = v.status === 'Confirmed' ? 'good' : v.status === 'Requested' ? 'warn' : 'acc';
+      tdStatus.appendChild(el('span', { className: 'pill ' + tone }, v.status));
+      tr.appendChild(tdStatus);
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderNextUp(data) {
+    var list = $('#nextList');
+    if (!list) return;
+    list.innerHTML = '';
+
+    var waiting = data.finishes.filter(function (f) { return f.status !== 'Approved'; }).length;
+    var items = [{ title: 'Approve ' + waiting + ' finish' + (waiting === 1 ? '' : 'es'), when: waiting + ' waiting', tone: waiting ? 'warn' : 'good', label: waiting ? 'Action' : 'Done' }]
+      .concat(data.nextUp || []);
+
+    items.forEach(function (item) {
+      var li = el('li');
+      var left = el('div', null, item.title);
+      left.appendChild(el('small', null, item.when));
+      li.appendChild(left);
+      li.appendChild(el('span', { className: 'pill ' + item.tone }, item.label));
+      list.appendChild(li);
+    });
+  }
+
+  function showDashView(view) {
+    currentView = view;
+    $$('[data-pane]').forEach(function (pane) {
+      pane.hidden = pane.dataset.pane !== view;
+    });
+    $$('.side-nav [data-view]').forEach(function (btn) {
+      btn.setAttribute('aria-current', String(btn.dataset.view === view));
+    });
+    if (view === 'projects') {
+      setTimeout(function () {
+        $$('.bar i').forEach(function (bar) { bar.style.width = bar.dataset.w + '%'; });
+      }, 60);
+    }
+    if (view === 'overview' && dashState) {
+      drawChart(dashState.areas);
+    }
+  }
+
+  function loadDashboard() {
+    var sess = global.MTSApi.getSession();
+    if (!sess) return;
+    $('#hello').textContent = 'Hello, ' + sess.name.split(' ')[0];
+
+    global.MTSApi.getDashboardData().then(function (data) {
+      dashState = data;
+      $('#dashBadge').textContent = data.isSample ? 'Client dashboard · sample data' : 'Client dashboard';
+
+      var totalSpent = data.projects.reduce(function (sum, p) { return sum + p.spentUnits; }, 0);
+      var avgProgress = Math.round(data.projects.reduce(function (sum, p) { return sum + p.progressPct; }, 0) / data.projects.length);
+      var pending = data.finishes.filter(function (f) { return f.status !== 'Approved'; }).length;
+
+      animateCount('#k1', data.projects.length, '');
+      animateCount('#k2', avgProgress, '%');
+      animateCount('#k3', totalSpent, ' L', '₹', 1);
+      animateCount('#k4', pending, '');
+
+      drawChart(data.areas);
+      renderNextUp(data);
+      renderProjects(data);
+      renderFinishes(data);
+      renderVisits(data);
+      showDashView(currentView);
+    });
+  }
+
+  function initDashboard() {
+    $$('.side-nav [data-view]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        showDashView(btn.dataset.view);
+      });
+    });
+
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-approve]');
+      if (!btn || !dashState) return;
+      var finishId = btn.dataset.approve;
+      btn.disabled = true;
+
+      global.MTSApi.approveFinish(finishId).then(function () {
+        var target = dashState.finishes.filter(function (f) { return f.id === finishId; })[0];
+        if (target) target.status = 'Approved';
+        renderFinishes(dashState);
+        renderNextUp(dashState);
+        toast((target ? target.name : 'Finish') + ' approved.' + (dashState.isSample ? ' (Sample data)' : ''));
+      }).catch(function () {
+        btn.disabled = false;
+        toast('Could not update finish approval.');
+      });
+    });
+
+    var logoutBtn = $('#logoutBtn');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', function () {
+        global.MTSApi.logout().then(function () {
+          currentView = 'overview';
+          toast('Logged out.');
+          global.location.hash = '#home';
+          route();
+        });
+      });
+    }
+  }
+
+  /* ---------- Init ---------- */
+  document.addEventListener('DOMContentLoaded', function () {
+    var yr = $('#yr');
+    if (yr) yr.textContent = String(new Date().getFullYear());
+
+    initContact();
+    initTheme();
+    initNavigation();
+    initGallery();
+    initFinishPicker();
+    initAuthForms();
+    initEnquiryForm();
+    initDashboard();
+    route();
+  });
+})(window);
