@@ -1,6 +1,6 @@
 # mtsinteriors
 
-Static website and client portal preview for **MTS Interior Work** (`mtsinteriorwork.com`).
+Static website and client portal preview for **MTS Interior Designer** (`mtsinteriorwork.com`).
 
 ## Structure
 - `index.html` — Single-page application (`#home`, `#login`, `#register`, `#dashboard`)

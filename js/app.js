@@ -1,5 +1,5 @@
 /**
- * MTS Interior Work — Application Controller
+ * MTS Interior Designer — Application Controller
  */
 (function (global) {
   'use strict';

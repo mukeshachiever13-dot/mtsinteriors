@@ -1,5 +1,5 @@
 /**
- * MTS Interior Work — Site & Backend Configuration
+ * MTS Interior Designer — Site & Backend Configuration
  *
  * 1. Contact details: fill in your phone, email and studio address below.
  *    Leave empty until ready; configured values render automatically on
@@ -9,7 +9,7 @@
  *    dashboard calls to your live server instead of local browser storage.
  */
 window.MTS_CONFIG = {
-  brand: 'MTS Interior Work',
+  brand: 'MTS Interior Designer',
   domain: 'mtsinteriorwork.com',
 
   contact: {

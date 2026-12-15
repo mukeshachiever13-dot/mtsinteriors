@@ -1,5 +1,5 @@
 /**
- * MTS Interior Work — Backend-Ready API Adapter
+ * MTS Interior Designer — Backend-Ready API Adapter
  *
  * When `MTS_CONFIG.apiBaseUrl` is null, methods run locally using
  * localStorage (with an in-memory fallback if storage is blocked) and
