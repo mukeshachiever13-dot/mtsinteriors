@@ -574,8 +574,8 @@
 
   /* ---------- Interactive Finish Picker & Custom Image Upload ---------- */
   var customDesignState = {
-    colorHex: '#1d4ed8',
-    finishName: 'Royal blue gloss',
+    colorHex: '#7d9f48',
+    finishName: 'Sage olive matte',
     imageDataUrl: null,
     imageName: null,
     tintPercent: 28

@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>MTS Interior Designer — Modular Kitchens, Pooja Units &amp; Hand-Carved Teak</title>
-  <meta name="description" content="MTS Interior Designer designs and builds custom pooja units with CNC cut-outs, high-gloss modular kitchens, marble counters, wardrobes and hand-carved teak furniture across India.">
+  <title>MTS Interior Designer — Luxury Interiors, Pooja Units &amp; Modular Kitchens</title>
+  <meta name="description" content="MTS Interior Designer creates bespoke pooja units, modular kitchens, wardrobes, marble counters and hand-carved solid teak interiors.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <script defer src="js/config.js"></script>
   <script defer src="js/api.js"></script>
@@ -15,363 +15,349 @@
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap top-inner">
-    <a class="logo" href="#home" aria-label="MTS Interior Designer home">
-      <span class="logo-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square">
-          <path d="M4 28V6h24v22M4 17h11v11M15 17V6"/>
-          <circle cx="22" cy="22" r="2.6" stroke="currentColor" fill="var(--accent)"/>
-        </svg>
-      </span>
-      <span class="logo-text">
-        <strong>MTS</strong>
-        <small>Interior Designer</small>
-      </span>
-    </a>
+<div class="route active" data-route="home">
 
-    <nav class="nav" id="nav" aria-label="Main navigation">
-      <a class="nav-link" href="#home" data-jump="services">Interiors</a>
-      <a class="nav-link" href="#home" data-jump="ideas">Design Ideas</a>
-      <a class="nav-link" href="#home" data-jump="finishes">Finishes</a>
-      <a class="nav-link" href="#home" data-jump="guides">Guides</a>
-      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch colour theme" title="Switch theme">
-        <svg id="iconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>
-        </svg>
-        <svg id="iconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+  <!-- FLOATING CREAM HEADER OVER HERO -->
+  <header class="top" id="topHeader">
+    <div class="top-bar">
+      <a class="logo" href="#home" aria-label="MTS Interior Designer home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 32" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 28V5l10-3v27L4 28z" stroke="#7d9f48" fill="rgba(125,159,72,0.12)"/>
+            <path d="M14 6h10v22H14" stroke="#7d9f48"/>
+            <path d="M9 12v10M19 12v10" stroke="#7d9f48" stroke-width="1.5"/>
+          </svg>
+        </span>
+        <span class="logo-text">
+          <strong>MTS</strong>
+          <small>INTERIOR</small>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <a class="nav-link is-active" href="#home" data-jump="heroSection">Home</a>
+        <a class="nav-link" href="#home" data-jump="services">Services</a>
+        <a class="nav-link" href="#home" data-jump="projects">Projects</a>
+        <a class="nav-link" href="#home" data-jump="materials">Materials</a>
+        <a class="nav-link" href="#home" data-jump="finishes">Customise</a>
+        <a class="nav-link" href="#home" data-jump="ideas">Gallery</a>
+        <a class="btn-outline-nav" href="#home" data-jump="enquire">Contact Us</a>
+      </nav>
+
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
         </svg>
       </button>
-    </nav>
-
-    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M4 7h16M4 12h16M4 17h16"/>
-      </svg>
-    </button>
-  </div>
-</header>
-
-<!-- ==================== HOME ==================== -->
-<div class="route" data-route="home">
-
-  <!-- 1. FULL-BLEED HERO CAROUSEL -->
-  <section class="hero-carousel" aria-label="Featured interiors" id="heroCarousel">
-    <div class="hero-slides" id="heroSlides">
-      <article class="hero-slide is-active">
-        <img src="img/m6.jpg" width="1031" height="1100" alt="Ivory high-gloss pooja unit with backlit Ganesha motif and walnut frame" style="object-position: 50% 42%">
-        <div class="hero-overlay"></div>
-        <div class="hero-content wrap">
-          <span class="hero-kicker">MTS Interior Designer</span>
-          <h1>Home to bespoke <em>interiors</em></h1>
-          <p class="hero-sub">Custom pooja units, modular kitchens, wardrobes &amp; hand-carved teak crafted to your exact measurements.</p>
-          <a class="btn-hero" href="#home" data-jump="enquire">Book Free Consultation</a>
-        </div>
-      </article>
-
-      <article class="hero-slide">
-        <img src="img/m3.jpg" width="1059" height="1100" alt="Black marble and white U-shaped modular kitchen with warm cove lighting" style="object-position: 50% 50%">
-        <div class="hero-overlay"></div>
-        <div class="hero-content wrap">
-          <span class="hero-kicker">Modular Kitchens &amp; Stone</span>
-          <h1>Elevated kitchens, <em>built to last</em></h1>
-          <p class="hero-sub">High-gloss shutters, black marble counters, deep tandem drawers and BWP plywood quoted transparently.</p>
-          <a class="btn-hero" href="#home" data-jump="enquire">Get Free Estimate</a>
-        </div>
-      </article>
-
-      <article class="hero-slide">
-        <img src="img/m2.jpg" width="1100" height="733" alt="Hand-carved solid teak wooden settee with floral crest" style="object-position: 50% 50%">
-        <div class="hero-overlay"></div>
-        <div class="hero-content wrap">
-          <span class="hero-kicker">Traditional Craftsmanship</span>
-          <h1>Hand-carved teak, <em>modern living</em></h1>
-          <p class="hero-sub">Seasoned solid teak furniture, CNC jali doors and sculptural temple carvings finished by our own team.</p>
-          <a class="btn-hero" href="#home" data-jump="delivered">Explore Delivered Homes</a>
-        </div>
-      </article>
     </div>
+  </header>
 
-    <button class="hero-arrow prev" id="heroPrev" type="button" aria-label="Previous slide">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-    </button>
-    <button class="hero-arrow next" id="heroNext" type="button" aria-label="Next slide">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-    </button>
-
-    <div class="hero-dots" id="heroDots" role="tablist" aria-label="Hero slides">
-      <button type="button" class="is-active" data-slide="0" role="tab" aria-selected="true" aria-label="Slide 1"></button>
-      <button type="button" data-slide="1" role="tab" aria-selected="false" aria-label="Slide 2"></button>
-      <button type="button" data-slide="2" role="tab" aria-selected="false" aria-label="Slide 3"></button>
-    </div>
-  </section>
-
-  <!-- 2. ONE-STOP SHOP — 4-COLUMN SERVICE CARDS CAROUSEL -->
-  <section class="band band-white" id="services">
-    <div class="wrap">
-      <div class="sec-center rv">
-        <h2>One-stop shop for <em>all things interiors</em></h2>
-        <p>Be it end-to-end interiors, renovation or modular solutions, we have it all for your home. From CNC pooja units to marble kitchens, we deliver from start to finish.</p>
+  <!-- 1. FULL-BLEED LUXURY HERO (Screenshot 1) -->
+  <section class="hero-stage" id="heroSection" aria-label="Featured interior">
+    <img class="hero-bg" src="img/m6.jpg" alt="Ivory high-gloss pooja unit with backlit Ganesha motif and walnut frame">
+    <div class="hero-scrim"></div>
+    <div class="wrap hero-bottom">
+      <div class="hero-left">
+        <h1>Creating Harmony<br>Through Design</h1>
       </div>
-
-      <div class="carousel-shell rv">
-        <button class="car-arrow prev" id="svcPrev" type="button" aria-label="Previous services">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-
-        <div class="car-track svc-track" id="svcTrack">
-          <article class="cat-card" data-jump="enquire" tabindex="0" role="button">
-            <div class="cat-img">
-              <img loading="lazy" src="img/m7.jpg" width="1100" height="733" alt="High-gloss modular kitchen and matching pooja wall">
-            </div>
-            <div class="cat-body">
-              <h3>Modular Kitchens</h3>
-              <p>Functional kitchens, tandem storage and high-gloss shutters</p>
-              <span class="cat-go" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-              </span>
-            </div>
-          </article>
-
-          <article class="cat-card" data-jump="ideas" tabindex="0" role="button">
-            <div class="cat-img">
-              <img loading="lazy" src="img/m6.jpg" width="1031" height="1100" alt="Ivory backlit pooja unit with brass bells and Ganesha cut-out">
-            </div>
-            <div class="cat-body">
-              <h3>Pooja Units</h3>
-              <p>CNC cut-out motifs, warm LED back-lighting &amp; brass bells</p>
-              <span class="cat-go" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-              </span>
-            </div>
-          </article>
-
-          <article class="cat-card" data-jump="delivered" tabindex="0" role="button">
-            <div class="cat-img">
-              <img loading="lazy" src="img/m4.jpg" width="825" height="1100" alt="Teak pooja unit with circular jali and lotus motifs" style="object-position: 50% 25%">
-            </div>
-            <div class="cat-body">
-              <h3>Luxury Teak Interiors</h3>
-              <p>Tailored solid teak woodwork and jali doors that endure</p>
-              <span class="cat-go" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-              </span>
-            </div>
-          </article>
-
-          <article class="cat-card" data-jump="enquire" tabindex="0" role="button">
-            <div class="cat-img">
-              <img loading="lazy" src="img/m9.jpg" width="1100" height="733" alt="Walnut wardrobe with dressing mirror and bell cut-out cabinet">
-            </div>
-            <div class="cat-body">
-              <h3>Wardrobes &amp; Storage</h3>
-              <p>Custom hinged wardrobes, mirrors &amp; smart dressing units</p>
-              <span class="cat-go" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-              </span>
-            </div>
-          </article>
-
-          <article class="cat-card" data-jump="ideas" tabindex="0" role="button">
-            <div class="cat-img">
-              <img loading="lazy" src="img/m3.jpg" width="1059" height="1100" alt="Black marble and white U-shaped kitchen counter">
-            </div>
-            <div class="cat-body">
-              <h3>Marble &amp; Stone Counters</h3>
-              <p>Black marble worktops, granite inlays &amp; wall cladding</p>
-              <span class="cat-go" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-              </span>
-            </div>
-          </article>
-
-          <article class="cat-card" data-jump="enquire" tabindex="0" role="button">
-            <div class="cat-img">
-              <img loading="lazy" src="img/m5.jpg" width="1100" height="733" alt="Hand-carved teak panels of Ganesha, Lakshmi and elephants">
-            </div>
-            <div class="cat-body">
-              <h3>Carved Woodwork</h3>
-              <p>Temple panels, door crests &amp; bespoke solid teak seating</p>
-              <span class="cat-go" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-              </span>
-            </div>
-          </article>
-        </div>
-
-        <button class="car-arrow next" id="svcNext" type="button" aria-label="Next services">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. DESIGN IDEAS — ASYMMETRIC BENTO GALLERY -->
-  <section class="band band-soft" id="ideas">
-    <div class="wrap">
-      <div class="sec-row rv">
-        <div>
-          <span class="kicker">Design Ideas</span>
-          <h2>Inspiration for home interior <em>designs</em></h2>
-          <p>Give your home a new look with real pooja units, kitchens, carving and storage curated from our sites. Click any image to view full screen.</p>
-        </div>
-        <button class="view-all" type="button" id="viewAllGalleryBtn">
-          View All
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
-      </div>
-
-      <div class="chips rv" role="group" aria-label="Filter design ideas by category">
-        <button class="chip" type="button" data-f="all" aria-pressed="true">All Designs</button>
-        <button class="chip" type="button" data-f="pooja" aria-pressed="false">Pooja Units</button>
-        <button class="chip" type="button" data-f="kitchens" aria-pressed="false">Kitchens</button>
-        <button class="chip" type="button" data-f="carved" aria-pressed="false">Carved Wood</button>
-        <button class="chip" type="button" data-f="wardrobes" aria-pressed="false">Wardrobes</button>
-      </div>
-
-      <div class="bento-gal rv" id="gal">
-        <figure class="bento-item b-wide" data-cat="pooja" data-label="Pooja Unit" tabindex="0" role="button">
-          <img loading="lazy" src="img/m6.jpg" width="1031" height="1100" alt="Ivory gloss pooja unit with backlit Ganesha and bell cut-outs in walnut frame" style="object-position: 50% 35%">
-          <span class="bento-pill">Pooja Unit</span>
-          <figcaption>Ivory and brass backlit pooja unit</figcaption>
-        </figure>
-
-        <figure class="bento-item b-tall" data-cat="kitchens" data-label="Modular Kitchen" tabindex="0" role="button">
-          <img loading="lazy" src="img/m3.jpg" width="1059" height="1100" alt="U-shaped kitchen in black marble and white with warm under-cabinet light">
-          <span class="bento-pill">Modular Kitchen</span>
-          <figcaption>Black marble and white U-shaped kitchen</figcaption>
-        </figure>
-
-        <figure class="bento-item b-sq" data-cat="carved" data-label="Teak Furniture" tabindex="0" role="button">
-          <img loading="lazy" src="img/m2.jpg" width="1100" height="733" alt="Carved solid teak settee with slatted back and floral crest">
-          <span class="bento-pill">Teak Furniture</span>
-          <figcaption>Hand-carved solid teak settee</figcaption>
-        </figure>
-
-        <figure class="bento-item b-sq" data-cat="pooja" data-label="Teak Jali" tabindex="0" role="button">
-          <img loading="lazy" src="img/m4.jpg" width="825" height="1100" alt="Teak pooja unit with circular jali, bells and lotus cut-outs" style="object-position: 50% 25%">
-          <span class="bento-pill">Teak Jali</span>
-          <figcaption>Teak pooja unit with jali and lotus cut-outs</figcaption>
-        </figure>
-
-        <figure class="bento-item b-sq" data-cat="kitchens pooja" data-label="Orchid Kitchen" tabindex="0" role="button">
-          <img loading="lazy" src="img/m1.jpg" width="1100" height="733" alt="Orchid gloss kitchen and pooja wall with Ganesha cut-outs and lit niches">
-          <span class="bento-pill">Orchid Kitchen</span>
-          <figcaption>Orchid gloss kitchen and pooja wall</figcaption>
-        </figure>
-
-        <figure class="bento-item b-sq" data-cat="carved" data-label="Hand Carving" tabindex="0" role="button">
-          <img loading="lazy" src="img/m5.jpg" width="1100" height="733" alt="Hand-carved teak panels of Ganesha, Lakshmi and elephants">
-          <span class="bento-pill">Hand Carving</span>
-          <figcaption>Hand-carved teak panels</figcaption>
-        </figure>
-
-        <figure class="bento-item b-sq" data-cat="wardrobes" data-label="Wardrobes" tabindex="0" role="button">
-          <img loading="lazy" src="img/m9.jpg" width="1100" height="733" alt="Walnut wardrobe with dressing mirror, bell cut-out cabinet and shelving">
-          <span class="bento-pill">Wardrobes</span>
-          <figcaption>Walnut wardrobe, mirror &amp; bell cabinet</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. CUSTOMER REVIEWS (3-COLUMN CARDS) -->
-  <section class="band band-white" id="reviews">
-    <div class="wrap">
-      <div class="sec-row rv">
-        <div>
-          <span class="kicker">Testimonials</span>
-          <h2>Check out some of our <em>customer reviews</em></h2>
-          <p>Here&rsquo;s what homeowners appreciate about working with MTS Interior Designer.</p>
-        </div>
-        <a class="view-all" href="#home" data-jump="enquire">
-          Start Yours
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      <div class="hero-right">
+        <p>Interior design is the art and science of enhancing your home spaces with bespoke pooja units, modular kitchens and hand-carved teak.</p>
+        <a class="btn-white-arrow" href="#home" data-jump="enquire">
+          Contact Us
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
         </a>
       </div>
+    </div>
+  </section>
 
-      <div class="reviews-grid rv">
-        <article class="rev-card">
-          <div class="rev-media">
-            <img loading="lazy" src="img/m10.jpg" width="825" height="1100" alt="Completed white gloss pooja unit with walnut frame" style="object-position: 50% 35%">
-            <span class="rev-badge">Pooja Unit</span>
+  <!-- 2. ELEVATE YOUR INTERIORS — 4-COLUMN EDITORIAL CARDS (Screenshot 2) -->
+  <section class="sec sec-cream" id="services">
+    <div class="wrap">
+      <div class="elev-head rv">
+        <h2>Elevate Your Interiors</h2>
+        <div class="elev-sub">
+          <p>Designing Interiors That Leave<br>a Lasting Impression</p>
+          <a class="sq-arrow" href="#home" data-jump="ideas" aria-label="View all designs">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="elev-grid rv">
+        <article class="elev-card" data-jump="enquire" tabindex="0" role="button">
+          <div class="elev-img">
+            <img loading="lazy" src="img/m6.jpg" alt="Custom Pooja Units">
           </div>
-          <div class="rev-body">
-            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <blockquote>&ldquo;Hats off to the entire MTS team. The backlit Ganesha pooja unit finish looks stunning and they finished right on schedule.&rdquo;</blockquote>
-            <div class="rev-author">
-              <strong>Karthik &amp; Divya</strong>
-              <span>Ivory Gloss Pooja Unit</span>
-            </div>
+          <div class="elev-body">
+            <h3>Pooja Units<br>&amp; Mandirs</h3>
+            <p>CNC cut-out motifs, warm backlit panels and seasoned teak frames crafted to your wall size.</p>
           </div>
         </article>
 
-        <article class="rev-card">
-          <div class="rev-media">
-            <img loading="lazy" src="img/m3.jpg" width="1059" height="1100" alt="Completed black marble and white modular kitchen">
-            <span class="rev-badge">Modular Kitchen</span>
+        <article class="elev-card" data-jump="enquire" tabindex="0" role="button">
+          <div class="elev-img">
+            <img loading="lazy" src="img/m3.jpg" alt="Modular Kitchens">
           </div>
-          <div class="rev-body">
-            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <blockquote>&ldquo;Our kitchen renovation was effortless because every board grade, hinge and marble border was written clearly on our quote.&rdquo;</blockquote>
-            <div class="rev-author">
-              <strong>Ramesh Babu</strong>
-              <span>Black Marble Kitchen</span>
-            </div>
+          <div class="elev-body">
+            <h3>Modular<br>Kitchens</h3>
+            <p>High-gloss shutters, black marble counters, deep tandem drawers and 18 mm BWP plywood.</p>
           </div>
         </article>
 
-        <article class="rev-card">
-          <div class="rev-media">
-            <img loading="lazy" src="img/m4.jpg" width="825" height="1100" alt="Completed teak jali pooja unit" style="object-position: 50% 28%">
-            <span class="rev-badge">Teak Work</span>
+        <article class="elev-card" data-jump="enquire" tabindex="0" role="button">
+          <div class="elev-img">
+            <img loading="lazy" src="img/m4.jpg" alt="Luxury Teak Woodwork">
           </div>
-          <div class="rev-body">
-            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <blockquote>&ldquo;We reached out to MTS for a carved teak pooja unit and settee. The joinery, lotus cut-outs and polish exceeded expectations.&rdquo;</blockquote>
-            <div class="rev-author">
-              <strong>Lakshmi Narayanan</strong>
-              <span>Teak Jali &amp; Carving</span>
-            </div>
+          <div class="elev-body">
+            <h3>Hand-Carved<br>Teak Work</h3>
+            <p>Traditional circular jali doors, lotus carvings and solid teak seating built to last generations.</p>
+          </div>
+        </article>
+
+        <article class="elev-card" data-jump="enquire" tabindex="0" role="button">
+          <div class="elev-img">
+            <img loading="lazy" src="img/m9.jpg" alt="Wardrobes and Storage">
+          </div>
+          <div class="elev-body">
+            <h3>Wardrobes<br>&amp; Storage</h3>
+            <p>Custom hinged wardrobes, integrated dressing mirrors and smart bedroom storage units.</p>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 8. INTERACTIVE FINISH PICKER -->
-  <section class="band band-white" id="finishes">
+  <!-- 3. SOFT GRADIENT 4-CARD FEATURE STRIP (Screenshot 3) -->
+  <section class="sec sec-grad" aria-label="Why choose MTS">
+    <div class="wrap">
+      <div class="feat-grid rv">
+        <div class="feat-card">
+          <h3>Free Site Visit</h3>
+          <p>Exact wall measurements and design brief at your doorstep</p>
+          <div class="feat-dots" aria-hidden="true">
+            <span class="fdot fdot-olive"></span>
+            <span class="fdot fdot-warm"></span>
+          </div>
+        </div>
+
+        <div class="feat-card">
+          <h3>3D Before Build</h3>
+          <p>Approve every room layout, elevation and finish before work starts</p>
+          <div class="feat-dots" aria-hidden="true">
+            <span class="fdot fdot-sand"></span>
+            <span class="fdot fdot-dark"></span>
+          </div>
+        </div>
+
+        <div class="feat-card">
+          <h3>All-Day Support</h3>
+          <p>Reach our team anytime on WhatsApp or call for live site updates</p>
+          <div class="feat-dots" aria-hidden="true">
+            <span class="fdot fdot-olive"></span>
+            <span class="fdot fdot-warm"></span>
+          </div>
+        </div>
+
+        <div class="feat-card">
+          <h3>Transparent Quote</h3>
+          <p>Every board grade, hinge and finish listed clearly by name</p>
+          <div class="feat-dots" aria-hidden="true">
+            <span class="fdot fdot-sand"></span>
+            <span class="fdot fdot-dark"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 3-COLUMN FEATURED PROJECTS WITH OLIVE ARROW (Screenshot 4 Top) -->
+  <section class="sec sec-cream" id="projects">
+    <div class="wrap">
+      <div class="proj-grid rv">
+        <article class="proj-card" data-open-img="img/m6.jpg" data-open-cap="Ivory Backlit Pooja Unit" tabindex="0" role="button">
+          <img loading="lazy" src="img/m6.jpg" alt="Ivory backlit pooja unit">
+          <div class="proj-box">
+            <div class="proj-box-text">
+              <h3>Inner Peace</h3>
+              <p>Backlit ivory pooja unit with brass bells and walnut frame.</p>
+            </div>
+            <span class="proj-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </span>
+          </div>
+        </article>
+
+        <article class="proj-card" data-open-img="img/m4.jpg" data-open-cap="Circular Jali Teak Mandir" tabindex="0" role="button">
+          <img loading="lazy" src="img/m4.jpg" alt="Circular jali teak mandir">
+          <div class="proj-box">
+            <div class="proj-box-text">
+              <h3>Teak Heritage</h3>
+              <p>Solid teak mandir with circular jali and lotus cut-outs.</p>
+            </div>
+            <span class="proj-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </span>
+          </div>
+        </article>
+
+        <article class="proj-card" data-open-img="img/m3.jpg" data-open-cap="Black Marble Modular Kitchen" tabindex="0" role="button">
+          <img loading="lazy" src="img/m3.jpg" alt="Black marble and white kitchen">
+          <div class="proj-box">
+            <div class="proj-box-text">
+              <h3>Modern Kitchen</h3>
+              <p>Black marble counter with crisp white acrylic shutters.</p>
+            </div>
+            <span class="proj-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. WE USE QUALITY AND SIMPLE MATERIALS (Screenshot 4 Bottom + Screenshot 5) -->
+  <section class="sec sec-cream sec-materials" id="materials">
+    <div class="wrap">
+      <div class="mat-head rv">
+        <h2>We use quality and<br>simple materials</h2>
+        <div class="mat-banner">
+          <img loading="lazy" src="img/m2.jpg" alt="Hand-carved solid teak craftsmanship">
+        </div>
+      </div>
+
+      <div class="mat-stagger rv">
+        <div class="mat-item mat-up">
+          <div class="mat-thumb">
+            <img loading="lazy" src="img/m5.jpg" alt="Natural solid teak wood">
+          </div>
+          <h3>Natural wood</h3>
+        </div>
+
+        <div class="mat-item mat-down">
+          <div class="mat-thumb">
+            <img loading="lazy" src="img/m3.jpg" alt="Black marble and stone">
+          </div>
+          <h3>Marble &amp; Stone</h3>
+        </div>
+
+        <div class="mat-item mat-up">
+          <div class="mat-thumb">
+            <img loading="lazy" src="img/m4.jpg" alt="BWP Plywood and HDHMR">
+          </div>
+          <h3>Plywood &amp; HDHMR</h3>
+        </div>
+
+        <div class="mat-item mat-down">
+          <div class="mat-thumb">
+            <img loading="lazy" src="img/m6.jpg" alt="CNC Brass and Acrylic finish">
+          </div>
+          <h3>Brass &amp; Gloss</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. BENEFITS YOU GET WHEN OUR SERVICES (Screenshot 6) -->
+  <section class="sec sec-grad" id="benefits">
+    <div class="wrap">
+      <div class="ben-split rv">
+        <div class="ben-img">
+          <img loading="lazy" src="img/m2.jpg" alt="Hand-carved solid teak interior">
+        </div>
+
+        <div class="ben-content">
+          <h2>Benefits you get<br>when our services.</h2>
+
+          <div class="ben-list">
+            <div class="ben-item">
+              <h3>Best Quality</h3>
+              <p>We always provide certified 18 mm BWP plywood, HDHMR and seasoned solid teak materials.</p>
+            </div>
+
+            <div class="ben-item">
+              <h3>Free Site Visit</h3>
+              <p>Every project starts with a free measurement visit and clear itemised estimate.</p>
+            </div>
+
+            <div class="ben-item">
+              <h3>On-Time Handover</h3>
+              <p>Crafted, fitted and polished by our own team with clean finishing and reliable timelines.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. STATS 2x2 GRID + FEATURE PHOTO (Screenshot 7) -->
+  <section class="sec sec-cream" id="stats">
+    <div class="wrap">
+      <div class="stats-split rv">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+            <strong>250+</strong>
+            <span>Happy customers</span>
+          </div>
+
+          <div class="stat-card">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="10" height="12" rx="1"/><rect x="10" y="8" width="10" height="12" rx="1"/></svg>
+            <strong>600+</strong>
+            <span>Completed projects</span>
+          </div>
+
+          <div class="stat-card">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/></svg>
+            <strong>100%</strong>
+            <span>Custom built</span>
+          </div>
+
+          <div class="stat-card">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <strong>15+ Yrs</strong>
+            <span>Woodwork craft</span>
+          </div>
+        </div>
+
+        <div class="stats-img">
+          <img loading="lazy" src="img/m9.jpg" alt="Custom walnut wardrobe and interior woodwork">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. INTERACTIVE CUSTOMISE & IMAGE UPLOAD -->
+  <section class="sec sec-grad" id="finishes">
     <div class="wrap">
       <div class="pick">
         <div class="rv">
-          <span class="kicker">Try a Finish</span>
-          <h2 style="margin-top:0.55rem">Pick the colour of your <em>unit</em></h2>
-          <p class="pick-lead">Preview signature finishes from our studio palette — from crisp Royal Blue and Ivory gloss to seasoned Teak and Black marble. Tap a swatch to repaint the pooja unit live.</p>
+          <span class="kicker">Customise Your Unit</span>
+          <h2>Pick the colour of your <em>unit</em></h2>
+          <p class="pick-lead">Preview signature finishes or upload your own room/unit photo to customise the colour tint live and send directly on WhatsApp.</p>
           <div class="sw" id="sw">
-            <button type="button" data-c="#1d4ed8" data-n="Royal blue gloss" data-cut="rgba(10, 22, 54, 0.72)" data-trim="rgba(255, 255, 255, 0.28)" aria-pressed="true"><i style="background:#1d4ed8"></i>Royal blue</button>
-            <button type="button" data-c="#eef3f9" data-n="Ivory white gloss" data-cut="rgba(15, 42, 74, 0.72)" data-trim="rgba(15, 42, 74, 0.3)" aria-pressed="false"><i style="background:#eef3f9"></i>White gloss</button>
-            <button type="button" data-c="#0f2a4a" data-n="Deep navy matte" data-cut="rgba(212, 175, 95, 0.78)" data-trim="rgba(255, 255, 255, 0.24)" aria-pressed="false"><i style="background:#0f2a4a"></i>Deep navy</button>
+            <button type="button" data-c="#7d9f48" data-n="Sage olive matte" data-cut="rgba(22, 34, 14, 0.72)" data-trim="rgba(255, 255, 255, 0.28)" aria-pressed="true"><i style="background:#7d9f48"></i>Sage olive</button>
+            <button type="button" data-c="#eef3f9" data-n="Ivory white gloss" data-cut="rgba(30, 30, 30, 0.72)" data-trim="rgba(30, 30, 30, 0.28)" aria-pressed="false"><i style="background:#eef3f9"></i>White gloss</button>
             <button type="button" data-c="#a8531c" data-n="Natural teak" data-cut="rgba(26, 12, 4, 0.68)" data-trim="rgba(26, 12, 4, 0.42)" aria-pressed="false"><i style="background:#a8531c"></i>Teak</button>
             <button type="button" data-c="#6b3a1a" data-n="Classic walnut" data-cut="rgba(18, 8, 4, 0.72)" data-trim="rgba(0, 0, 0, 0.46)" aria-pressed="false"><i style="background:#6b3a1a"></i>Walnut</button>
+            <button type="button" data-c="#1e293b" data-n="Charcoal matte" data-cut="rgba(212, 175, 95, 0.78)" data-trim="rgba(255, 255, 255, 0.24)" aria-pressed="false"><i style="background:#1e293b"></i>Charcoal</button>
             <button type="button" data-c="#a10f78" data-n="Orchid gloss" data-cut="rgba(18, 6, 14, 0.65)" data-trim="rgba(0, 0, 0, 0.42)" aria-pressed="false"><i style="background:#a10f78"></i>Orchid</button>
             <label class="sw-custom" title="Pick a custom colour">
-              <input type="color" id="customColorInput" value="#1d4ed8" aria-label="Pick a custom colour">
-              <i id="customColorDot" style="background:conic-gradient(#1d4ed8,#a10f78,#a8531c,#16a34a,#1d4ed8)"></i>
+              <input type="color" id="customColorInput" value="#7d9f48" aria-label="Pick a custom colour">
+              <i id="customColorDot" style="background:conic-gradient(#7d9f48,#a8531c,#1e293b,#a10f78,#7d9f48)"></i>
               <span>Custom</span>
             </label>
           </div>
-          <p class="mono selected-finish">Selected: <b id="swName">Royal blue gloss</b></p>
+          <p class="mono selected-finish">Selected: <b id="swName">Sage olive matte</b></p>
 
           <div class="custom-panel">
             <div class="custom-actions">
               <input type="file" id="customImgInput" accept="image/*" hidden>
-              <button type="button" class="btn sm" id="uploadImgBtn">
+              <button type="button" class="btn-outline" id="uploadImgBtn">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                 Upload Your Image
               </button>
-              <button type="button" class="btn sm" id="resetImgBtn" hidden>Reset Unit</button>
+              <button type="button" class="btn-outline" id="resetImgBtn" hidden>Reset Unit</button>
             </div>
 
             <div class="tint-control" id="tintControl" hidden>
@@ -384,7 +370,7 @@
             </div>
 
             <div class="custom-send-row">
-              <button type="button" class="btn primary" id="sendCustomEnqBtn">Send Custom Enquiry</button>
+              <button type="button" class="btn-olive" id="sendCustomEnqBtn">Send Custom Enquiry ↗</button>
             </div>
           </div>
         </div>
@@ -395,7 +381,7 @@
             <div class="custom-preview-tint" id="customPreviewTint"></div>
             <span class="custom-preview-badge" id="customPreviewBadge">Custom Preview</span>
           </div>
-          <svg class="cab" id="cab" viewBox="0 0 300 380" role="img" aria-label="Drawn pooja unit in the selected finish" style="--finish:#1d4ed8;--cut-fill:rgba(10,22,54,0.72);--trim-stroke:rgba(255,255,255,0.28)">
+          <svg class="cab" id="cab" viewBox="0 0 300 380" role="img" aria-label="Drawn pooja unit in the selected finish" style="--finish:#7d9f48;--cut-fill:rgba(22,34,14,0.72);--trim-stroke:rgba(255,255,255,0.28)">
             <defs>
               <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stop-color="#fff" stop-opacity="0"/>
@@ -435,104 +421,74 @@
     </div>
   </section>
 
-  <!-- 9. TRENDING DESIGNS & GUIDES (4-COLUMN BLOG/GUIDE CARDS) -->
-  <section class="band band-soft" id="guides">
+  <!-- 9. GALLERY OF LUXURY INTERIOR (Screenshot 8) -->
+  <section class="sec sec-cream" id="ideas">
     <div class="wrap">
-      <div class="sec-row rv">
-        <div>
-          <span class="kicker">Design Magazine</span>
-          <h2>Stay updated with trending home interior <em>designs</em>!</h2>
-        </div>
-        <a class="view-all" href="#home" data-jump="enquire">
-          Ask Our Team
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-        </a>
+      <div class="gal-head rv">
+        <h2>Gallery of Luxury Interior</h2>
+        <p>Interior design is the art and science of enhancing the interior spaces of<br>your home to achieve a more serene and functional lifestyle.</p>
       </div>
 
-      <div class="guides-grid rv">
-        <article class="guide-card" data-guide="wardrobes" tabindex="0" role="button">
-          <div class="guide-img">
-            <img loading="lazy" src="img/m9.jpg" width="1100" height="733" alt="Walnut wardrobe with integrated mirror">
-          </div>
-          <div class="guide-body">
-            <h3>Stunning Wardrobe &amp; Dressing Ideas for Modern Bedrooms</h3>
-            <span class="guide-meta">Design Guide · 4 min read</span>
-          </div>
-        </article>
+      <div class="chips rv" role="group" aria-label="Filter gallery by category">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">All Designs</button>
+        <button class="chip" type="button" data-f="pooja" aria-pressed="false">Pooja Units</button>
+        <button class="chip" type="button" data-f="kitchens" aria-pressed="false">Kitchens</button>
+        <button class="chip" type="button" data-f="carved" aria-pressed="false">Carved Wood</button>
+        <button class="chip" type="button" data-f="wardrobes" aria-pressed="false">Wardrobes</button>
+      </div>
 
-        <article class="guide-card" data-guide="pooja" tabindex="0" role="button">
-          <div class="guide-img">
-            <img loading="lazy" src="img/m6.jpg" width="1031" height="1100" alt="Backlit Ganesha pooja unit design">
-          </div>
-          <div class="guide-body">
-            <h3>CNC Jali &amp; Backlit Pooja Unit Designs: What Works Best</h3>
-            <span class="guide-meta">Pooja Rooms · 5 min read</span>
-          </div>
-        </article>
+      <div class="lux-gal rv" id="gal">
+        <figure class="lux-item l-wide" data-cat="pooja" tabindex="0" role="button">
+          <img loading="lazy" src="img/m6.jpg" alt="Ivory and brass backlit pooja unit">
+          <figcaption>Ivory and brass backlit pooja unit</figcaption>
+        </figure>
 
-        <article class="guide-card" data-guide="materials" tabindex="0" role="button">
-          <div class="guide-img">
-            <img loading="lazy" src="img/m3.jpg" width="1059" height="1100" alt="Black marble modular kitchen countertop">
-          </div>
-          <div class="guide-body">
-            <h3>BWP Plywood vs. HDHMR: Understanding What We Quote</h3>
-            <span class="guide-meta">Materials · 4 min read</span>
-          </div>
-        </article>
+        <figure class="lux-item l-tall" data-cat="kitchens" tabindex="0" role="button">
+          <img loading="lazy" src="img/m3.jpg" alt="Black marble and white U-shaped kitchen">
+          <figcaption>Black marble and white U-shaped kitchen</figcaption>
+        </figure>
 
-        <article class="guide-card" data-guide="teak" tabindex="0" role="button">
-          <div class="guide-img">
-            <img loading="lazy" src="img/m5.jpg" width="1100" height="733" alt="Hand-carved solid teak panels">
-          </div>
-          <div class="guide-body">
-            <h3>Hand-Carved Teak vs. Veneer Panels for Doors &amp; Mandirs</h3>
-            <span class="guide-meta">Craftsmanship · 3 min read</span>
-          </div>
-        </article>
+        <figure class="lux-item" data-cat="carved" tabindex="0" role="button">
+          <img loading="lazy" src="img/m2.jpg" alt="Hand-carved solid teak settee">
+          <figcaption>Hand-carved solid teak settee</figcaption>
+        </figure>
+
+        <figure class="lux-item" data-cat="pooja" tabindex="0" role="button">
+          <img loading="lazy" src="img/m4.jpg" alt="Teak pooja unit with circular jali">
+          <figcaption>Teak pooja unit with circular jali</figcaption>
+        </figure>
+
+        <figure class="lux-item" data-cat="kitchens pooja" tabindex="0" role="button">
+          <img loading="lazy" src="img/m1.jpg" alt="Orchid gloss kitchen and pooja wall">
+          <figcaption>Orchid gloss kitchen and pooja wall</figcaption>
+        </figure>
+
+        <figure class="lux-item" data-cat="carved" tabindex="0" role="button">
+          <img loading="lazy" src="img/m5.jpg" alt="Hand-carved teak panels">
+          <figcaption>Hand-carved teak panels</figcaption>
+        </figure>
+
+        <figure class="lux-item l-wide" data-cat="wardrobes" tabindex="0" role="button">
+          <img loading="lazy" src="img/m9.jpg" alt="Walnut wardrobe with dressing mirror">
+          <figcaption>Walnut wardrobe, mirror &amp; bell cabinet</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <!-- 10. PROCESS TIMELINE -->
-  <section class="band band-white" id="process">
+  <!-- 10. ENQUIRY / WHATSAPP CONSULTATION FORM -->
+  <section class="sec sec-cream" id="enquire">
     <div class="wrap">
-      <div class="sec-center rv" style="margin-bottom:2.8rem">
-        <span class="kicker">How It Works</span>
-        <h2 style="margin-top:0.5rem">From measurement to <em>keys</em></h2>
-        <p>Six clear stages in order. Every stage closes with something concrete you review and sign off.</p>
-      </div>
-      <div class="steps rv" id="steps">
-        <div class="step"><i>01</i><h3>Site visit</h3><p>We measure every wall and note your brief.</p></div>
-        <div class="step"><i>02</i><h3>Plan &amp; 3D</h3><p>Layouts and 3D views of each room.</p></div>
-        <div class="step"><i>03</i><h3>Quote &amp; finishes</h3><p>Itemised quote and finish samples.</p></div>
-        <div class="step"><i>04</i><h3>Site work</h3><p>Civil, electrical, plumbing, ceilings.</p></div>
-        <div class="step"><i>05</i><h3>Woodwork</h3><p>Built, fitted and finished on site.</p></div>
-        <div class="step"><i>06</i><h3>Handover</h3><p>Snag check, deep clean, keys.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 12. ENQUIRY / CONSULTATION FORM -->
-  <section class="band band-white" id="enquire">
-    <div class="wrap">
-      <div class="split">
+      <div class="enq-split">
         <div class="rv">
           <span class="kicker">Start a Project</span>
-          <h2 style="margin-top:0.5rem">Tell us about your <em>space</em></h2>
-          <p class="enq-lead">Share your area and what you want built. We reply with a free site-visit slot and a clear, itemised scope outline.</p>
-          <div class="mats-mini">
-            <span>BWP ply 18 mm</span>
-            <span>HDHMR</span>
-            <span>Solid teak</span>
-            <span>Acrylic &amp; PU gloss</span>
-            <span>Black marble</span>
-            <span>CNC jali cut-outs</span>
-          </div>
+          <h2>Tell us about your <em>space</em></h2>
+          <p class="enq-lead">Share your area and what you want built. We reply on WhatsApp with a free site-visit slot and a clear, itemised scope outline.</p>
           <div class="contact-list" id="contactList"></div>
         </div>
 
-        <form class="card rv" id="enqForm" novalidate>
-          <h3 class="form-title">Book your free consultation</h3>
+        <form class="enq-card rv" id="enqForm" novalidate>
+          <h3>Book your free consultation</h3>
           <div class="row2">
             <div class="fld">
               <label for="eName">Name</label>
@@ -565,11 +521,11 @@
           </div>
           <div class="fld">
             <label for="eNote">Details</label>
-            <textarea id="eNote" rows="3" placeholder="Pooja unit 4 ft wide, royal blue or ivory gloss with Ganesha cut-out"></textarea>
+            <textarea id="eNote" rows="3" placeholder="Pooja unit 4 ft wide, natural teak or ivory gloss with Ganesha cut-out"></textarea>
           </div>
           <div class="fld">
             <input type="file" id="enqImgInput" accept="image/*" hidden>
-            <button type="button" class="btn sm" id="enqUploadBtn">
+            <button type="button" class="btn-outline" id="enqUploadBtn">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
               Upload Reference Image
             </button>
@@ -582,271 +538,133 @@
             </div>
             <button type="button" class="enq-attach-remove" id="enqAttachRemove" aria-label="Remove attached image">&times;</button>
           </div>
-          <button class="btn primary full" id="enqSubmit" type="submit">Send Enquiry on WhatsApp</button>
+          <button class="btn-olive full" id="enqSubmit" type="submit">Send Enquiry on WhatsApp ↗</button>
           <p class="form-status" id="enqStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- 14. DEEP NAVY FOOTER -->
+  <!-- 11. 4-COLUMN TRUST BADGES STRIP (Screenshot 9 Top) -->
+  <section class="trust-band" aria-label="Service guarantees">
+    <div class="wrap trust-row">
+      <div class="trust-col">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+        <div>
+          <strong>High Quality</strong>
+          <span>Crafted From Top Materials</span>
+        </div>
+      </div>
+
+      <div class="trust-col">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 9.5-7 10-3.5-.5-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+        <div>
+          <strong>Warranty Protection</strong>
+          <span>Long-Lasting Finish</span>
+        </div>
+      </div>
+
+      <div class="trust-col">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <div>
+          <strong>Free Site Visit</strong>
+          <span>Exact Measurements</span>
+        </div>
+      </div>
+
+      <div class="trust-col">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        <div>
+          <strong>24 / 7 Support</strong>
+          <span>Dedicated WhatsApp Help</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. CLEAN WHITE EDITORIAL FOOTER (Screenshot 9 Bottom) -->
   <footer class="site-footer">
     <div class="wrap">
-      <div class="foot-top">
+      <div class="foot-grid">
         <div class="foot-brand">
-          <a class="logo logo-light" href="#home" aria-label="MTS Interior Designer home">
+          <a class="logo" href="#home" aria-label="MTS Interior Designer home">
             <span class="logo-mark" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square">
-                <path d="M4 28V6h24v22M4 17h11v11M15 17V6"/>
-                <circle cx="22" cy="22" r="2.6" stroke="currentColor" fill="#60a5fa"/>
+              <svg viewBox="0 0 28 32" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 28V5l10-3v27L4 28z" stroke="#7d9f48" fill="rgba(125,159,72,0.12)"/>
+                <path d="M14 6h10v22H14" stroke="#7d9f48"/>
+                <path d="M9 12v10M19 12v10" stroke="#7d9f48" stroke-width="1.5"/>
               </svg>
             </span>
             <span class="logo-text">
               <strong>MTS</strong>
-              <small>Interior Designer</small>
+              <small>INTERIOR</small>
             </span>
           </a>
-          <p>Bespoke pooja units, modular kitchens, wardrobes, marble counters and hand-carved solid teak crafted to measure.</p>
+          <p class="foot-addr">Call: +91 98404 84920<br>WhatsApp: +91 73051 11646<br>mtsinteriorwork.com</p>
+          <div class="foot-social">
+            <a href="tel:+919840484920" aria-label="Call MTS Interior">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </a>
+            <a href="https://wa.me/917305111646" target="_blank" rel="noopener" aria-label="WhatsApp MTS Interior">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="foot-col">
+          <h4>Links</h4>
+          <a href="#home" data-jump="heroSection">Home</a>
+          <a href="#home" data-jump="services">Services</a>
+          <a href="#home" data-jump="projects">Projects</a>
+          <a href="#home" data-jump="enquire">Contact</a>
         </div>
 
         <div class="foot-col">
           <h4>Offerings</h4>
+          <a href="#home" data-jump="services">Pooja Units</a>
           <a href="#home" data-jump="services">Modular Kitchens</a>
-          <a href="#home" data-jump="ideas">Pooja Units</a>
-          <a href="#home" data-jump="delivered">Carved Teak &amp; Furniture</a>
-          <a href="#home" data-jump="ideas">Wardrobes &amp; Storage</a>
+          <a href="#home" data-jump="materials">Teak Woodwork</a>
+          <a href="#home" data-jump="finishes">Customise Unit</a>
         </div>
 
-        <div class="foot-col">
-          <h4>Explore</h4>
-          <a href="#home" data-jump="ideas">Design Ideas</a>
-          <a href="#home" data-jump="finishes">Try Finishes</a>
-          <a href="#home" data-jump="guides">Design Guides</a>
+        <div class="foot-col foot-news">
+          <h4>Quick Callback</h4>
+          <form class="news-form" id="newsForm" onsubmit="event.preventDefault(); var p=this.querySelector('input').value.trim(); if(p){ window.open('https://wa.me/917305111646?text='+encodeURIComponent('Hi MTS Interior, please call me back at: '+p),'_blank','noopener'); this.reset(); }">
+            <input type="text" placeholder="Enter Your Phone Number" required>
+            <button type="submit">SEND ▷</button>
+          </form>
         </div>
+      </div>
 
-        <div class="foot-col">
-          <h4>Contact</h4>
-          <a href="#home" data-jump="enquire">Book Free Visit</a>
-          <a href="tel:+919840484920">Call: +91 98404 84920</a>
-          <a href="https://wa.me/917305111646" target="_blank" rel="noopener">WhatsApp: +91 73051 11646</a>
-        </div>
+      <div class="foot-bottom">
+        <span>Copyright &copy; <span id="yr">2026</span> All rights reserved. MTS Interior Designer.</span>
+        <span>Call: +91 98404 84920 &nbsp;|&nbsp; WhatsApp: +91 73051 11646</span>
       </div>
     </div>
   </footer>
 </div>
 
-<!-- ==================== LOGIN ==================== -->
-<div class="route" data-route="login">
-  <div class="auth">
-    <div class="side login-bg">
-      <h2>Welcome back to your project.</h2>
-      <p>Check room progress, approve finish swatches and review upcoming site visits.</p>
-    </div>
-    <div class="form">
-      <div class="box">
-        <h1>Log in</h1>
-        <p class="sub">Use the email you registered with.</p>
-        <div class="notice">Preview mode: accounts are stored locally in this browser until connected to a live backend.</div>
-        <form id="loginForm" novalidate>
-          <div class="fld">
-            <label for="lEmail">Email</label>
-            <input id="lEmail" type="email" autocomplete="email" required>
-            <span class="err" id="lEmailE"></span>
-          </div>
-          <div class="fld">
-            <label for="lPass">Password</label>
-            <div class="pw">
-              <input id="lPass" type="password" autocomplete="current-password" required>
-              <button type="button" data-toggle="lPass">Show</button>
-            </div>
-            <span class="err" id="lPassE"></span>
-          </div>
-          <button class="btn primary full" type="submit">Log in</button>
-          <button class="btn full" style="margin-top:0.65rem" type="button" id="demoBtn">Open dashboard with sample data</button>
-        </form>
-        <p class="alt">New client? <a href="#register">Create an account</a></p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ==================== REGISTER ==================== -->
-<div class="route" data-route="register">
-  <div class="auth">
-    <div class="side reg-bg">
-      <h2>One place for every room.</h2>
-      <p>Your plans, finish approvals and site visit schedule in one client dashboard.</p>
-    </div>
-    <div class="form">
-      <div class="box">
-        <h1>Create account</h1>
-        <p class="sub">Takes under a minute.</p>
-        <form id="regForm" novalidate>
-          <div class="fld">
-            <label for="rName">Full name</label>
-            <input id="rName" autocomplete="name" required>
-            <span class="err" id="rNameE"></span>
-          </div>
-          <div class="fld">
-            <label for="rEmail">Email</label>
-            <input id="rEmail" type="email" autocomplete="email" required>
-            <span class="err" id="rEmailE"></span>
-          </div>
-          <div class="fld">
-            <label for="rPass">Password</label>
-            <div class="pw">
-              <input id="rPass" type="password" autocomplete="new-password" required>
-              <button type="button" data-toggle="rPass">Show</button>
-            </div>
-            <div class="strength-row">
-              <div class="strength"><i id="strBar"></i></div>
-              <span class="mono strength-label" id="strLabel"></span>
-            </div>
-            <span class="err" id="rPassE"></span>
-          </div>
-          <button class="btn primary full" type="submit">Create account</button>
-        </form>
-        <p class="alt">Already registered? <a href="#login">Log in</a></p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ==================== DASHBOARD ==================== -->
-<div class="route" data-route="dashboard">
-  <div class="wrap">
-    <div class="dash">
-      <nav class="side-nav" aria-label="Dashboard navigation">
-        <button type="button" data-view="overview" aria-current="true">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
-          Overview
-        </button>
-        <button type="button" data-view="projects">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13zM9 21v-7h6v7"/></svg>
-          Projects
-        </button>
-        <button type="button" data-view="materials">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><path d="M13 17h8"/></svg>
-          Finishes
-        </button>
-        <button type="button" data-view="visits">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-          Site visits
-        </button>
-        <button type="button" id="logoutBtn">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
-          Log out
-        </button>
-      </nav>
-
-      <main>
-        <div class="dh">
-          <div>
-            <div class="mono" id="dashBadge">Client dashboard · sample data</div>
-            <h1 id="hello">Hello</h1>
-          </div>
-          <a class="btn sm primary" href="#home" data-jump="enquire">New enquiry</a>
-        </div>
-
-        <div data-pane="overview">
-          <div class="kpis">
-            <div class="kpi"><span class="mono">Active projects</span><b id="k1">0</b></div>
-            <div class="kpi"><span class="mono">Overall progress</span><b id="k2">0%</b></div>
-            <div class="kpi"><span class="mono">Spent so far (sample)</span><b id="k3">₹0 L</b></div>
-            <div class="kpi"><span class="mono">Awaiting approval</span><b id="k4">0</b></div>
-          </div>
-
-          <div class="panels">
-            <div class="panel">
-              <h3>Budget by area <span class="mono">₹ lakh · sample</span></h3>
-              <svg class="chart" id="chart" viewBox="0 0 520 250" role="img" aria-label="Planned versus spent budget by area (sample data)"></svg>
-              <div class="legend">
-                <span><i style="background:var(--sky);opacity:0.65"></i>Planned</span>
-                <span><i style="background:var(--accent)"></i>Spent</span>
-              </div>
-            </div>
-            <div class="panel">
-              <h3>Next up <span class="mono">sample</span></h3>
-              <ul class="list" id="nextList"></ul>
-            </div>
-          </div>
-        </div>
-
-        <div data-pane="projects" hidden>
-          <div class="panel">
-            <h3>Your projects <span class="mono">sample data</span></h3>
-            <div id="projList"></div>
-          </div>
-        </div>
-
-        <div data-pane="materials" hidden>
-          <div class="panel">
-            <h3>Finish approvals <span class="mono" id="matCount"></span></h3>
-            <ul class="list" id="matList"></ul>
-          </div>
-        </div>
-
-        <div data-pane="visits" hidden>
-          <div class="panel">
-            <h3>Site visit schedule <span class="mono">sample data</span></h3>
-            <div class="scroll">
-              <table class="tbl">
-                <thead>
-                  <tr><th>Date</th><th>Purpose</th><th>Project</th><th>Status</th></tr>
-                </thead>
-                <tbody id="visitBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </main>
-    </div>
-  </div>
-</div>
-
-<!-- ==================== FLOATING ACTION BUTTONS ==================== -->
-<div class="fab-stack" aria-label="Quick contact">
-  <button class="fab fab-wa" id="fabWhatsApp" type="button" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.1c-.2.7-1.4 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3.1 0-1.5.8-2.2 1-2.5.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5.2.6.8 2 .9 2.1.1.2.1.4 0 .6l-.3.5c-.2.2-.3.4-.1.7.2.4.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.1.6.1.8-.1.2-.3.9-1.1 1.2-1.4.2-.3.5-.3.8-.2.3.1 2 .9 2.3 1.1.3.2.6.3.6.4.1.2.1.9-.2 1.6z"/>
-    </svg>
-  </button>
-  <button class="fab fab-chat" type="button" data-jump="enquire" aria-label="Book free consultation" title="Book free consultation">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-    </svg>
-  </button>
-</div>
-
-<!-- ==================== GUIDE READER MODAL ==================== -->
-<div class="modal-backdrop" id="guideModal" hidden role="dialog" aria-modal="true" aria-labelledby="guideTitle">
-  <div class="modal-card">
-    <button class="modal-close" id="guideClose" type="button" aria-label="Close guide">&times;</button>
-    <img id="guideImg" src="img/m6.jpg" alt="">
-    <div class="modal-body">
-      <span class="kicker" id="guideKicker">Design Guide</span>
-      <h3 id="guideTitle"></h3>
-      <div id="guideText"></div>
-      <div class="modal-actions">
-        <button class="btn primary" type="button" id="guideEnquireBtn">Request Estimate</button>
-        <button class="btn" type="button" id="guideDoneBtn">Close</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ==================== LIGHTBOX & TOAST ==================== -->
-<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
-  <button class="x" id="lbX" type="button" aria-label="Close viewer">&times;</button>
-  <button class="p" id="lbP" type="button" aria-label="Previous photo">&lsaquo;</button>
-  <figure>
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Full screen image viewer">
+  <button class="lb-close" id="lbX" type="button" aria-label="Close">&times;</button>
+  <button class="lb-nav prev" id="lbP" type="button" aria-label="Previous">&#8249;</button>
+  <div class="lb-stage">
     <img id="lbImg" alt="">
-    <figcaption>
+    <div class="lb-cap">
       <span id="lbCapText"></span>
-      <span class="mono" id="lbCount" style="color:#bfdbfe"></span>
-    </figcaption>
-  </figure>
-  <button class="n" id="lbN" type="button" aria-label="Next photo">&rsaquo;</button>
+      <span class="mono" id="lbCount"></span>
+    </div>
+  </div>
+  <button class="lb-nav next" id="lbN" type="button" aria-label="Next">&#8250;</button>
+</div>
+
+<!-- FLOATING WHATSAPP BUTTON -->
+<div class="fab-wrap">
+  <button class="fab fab-wa" id="fabWhatsApp" type="button" aria-label="Chat on WhatsApp" title="WhatsApp Enquiry">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.14.1-1.84-.12-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.78-.37.2 0 .39.01.56.01.18.01.42-.07.66.5.24.59.83 2.04.9 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1.01 2.08 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.34.07.12.07.71-.17 1.39z"/>
+    </svg>
+  </button>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
