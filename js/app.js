@@ -186,6 +186,226 @@
     global.scrollTo(0, 0);
   }
 
+  /* ---------- Hero Carousel ---------- */
+  function initHeroCarousel() {
+    var carousel = $('#heroCarousel');
+    var slides = $$('.hero-slide');
+    var dots = $$('#heroDots button');
+    if (!carousel || !slides.length) return;
+
+    var index = 0;
+    var timer = null;
+    var reduced = global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function showSlide(nextIdx) {
+      index = (nextIdx + slides.length) % slides.length;
+      slides.forEach(function (s, i) {
+        s.classList.toggle('is-active', i === index);
+      });
+      dots.forEach(function (d, i) {
+        var active = i === index;
+        d.classList.toggle('is-active', active);
+        d.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    function stopAuto() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function startAuto() {
+      if (reduced || slides.length < 2) return;
+      stopAuto();
+      timer = setInterval(function () {
+        showSlide(index + 1);
+      }, 5500);
+    }
+
+    var prevBtn = $('#heroPrev');
+    var nextBtn = $('#heroNext');
+    if (prevBtn) prevBtn.addEventListener('click', function () { showSlide(index - 1); startAuto(); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { showSlide(index + 1); startAuto(); });
+
+    dots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        showSlide(Number(dot.dataset.slide) || 0);
+        startAuto();
+      });
+    });
+
+    carousel.addEventListener('mouseenter', stopAuto);
+    carousel.addEventListener('mouseleave', startAuto);
+    startAuto();
+  }
+
+  /* ---------- Horizontal Card Carousels ---------- */
+  function wireCarousel(trackId, prevId, nextId) {
+    var track = document.getElementById(trackId);
+    var prev = document.getElementById(prevId);
+    var next = document.getElementById(nextId);
+    if (!track) return;
+
+    function scrollByCard(dir) {
+      var first = track.firstElementChild;
+      var step = first ? first.getBoundingClientRect().width + 20 : 300;
+      track.scrollBy({ left: dir * step, behavior: 'smooth' });
+    }
+
+    if (prev) prev.addEventListener('click', function () { scrollByCard(-1); });
+    if (next) next.addEventListener('click', function () { scrollByCard(1); });
+  }
+
+  function initCarousels() {
+    wireCarousel('svcTrack', 'svcPrev', 'svcNext');
+    wireCarousel('delTrack', 'delPrev', 'delNext');
+
+    $$('[data-open-img]').forEach(function (card) {
+      var openSingle = function () {
+        var src = card.dataset.openImg;
+        var cap = card.dataset.openCap || '';
+        $('#lbImg').src = src;
+        $('#lbImg').alt = cap;
+        $('#lbCapText').textContent = cap;
+        $('#lbCount').textContent = 'MTS Home';
+        $('#lb').hidden = false;
+        document.body.style.overflow = 'hidden';
+        $('#lbX').focus();
+      };
+      card.addEventListener('click', openSingle);
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openSingle();
+        }
+      });
+    });
+
+    $$('.cat-card[data-jump]').forEach(function (card) {
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          card.click();
+        }
+      });
+    });
+  }
+
+  /* ---------- Design Guide Reader Modal ---------- */
+  var GUIDES = {
+    wardrobes: {
+      kicker: 'Design Guide · Wardrobes',
+      title: 'Stunning Wardrobe & Dressing Ideas for Modern Bedrooms',
+      img: 'img/m9.jpg',
+      paragraphs: [
+        'Smart wardrobe planning balances hanging height, deep drawer stacks and loft storage around the room’s natural light and door swing clearance.',
+        'Pairing walnut laminate or veneer shutters with an integrated dressing mirror, concealed LED strips and lockable jewellery drawers keeps bedrooms serene and clutter-free.',
+        'Ask our team for soft-close hinges, 18 mm BWP or HDHMR carcasses and custom internal organizers tailored to your clothing needs.'
+      ]
+    },
+    pooja: {
+      kicker: 'Design Guide · Pooja Rooms',
+      title: 'CNC Jali & Backlit Pooja Unit Designs: What Works Best',
+      img: 'img/m6.jpg',
+      paragraphs: [
+        'CNC cut-out motifs — such as Ganesha, lotus petals, temple bells and circular jalis — turn closed pooja doors into architectural focal points even when not in use.',
+        'Warm 3000K recessed LED backlighting softens crisp acrylic or glossy ivory panels while brass bells and knobs bring timeless warmth.',
+        'For compact homes, wall-framed pooja cabinets with deep bottom drawers for lamps, incense and trays maximize storage without crowding the foyer.'
+      ]
+    },
+    materials: {
+      kicker: 'Design Guide · Materials',
+      title: 'BWP Plywood vs. HDHMR: Understanding What We Quote',
+      img: 'img/m3.jpg',
+      paragraphs: [
+        'Boiling Water Proof (BWP) 18 mm plywood is ideal for wet zones such as sink cabinets and lower kitchen boxes because of its high moisture resistance and screw-holding strength.',
+        'High-Density High-Moisture Resistance (HDHMR) boards offer an exceptionally smooth, warp-resistant core perfect for CNC jali cut-outs, PU gloss finishes and routered shutter profiles.',
+        'Every MTS quote clearly names the board grade, thickness, laminate or acrylic finish, countertop stone and hardware so you always know exactly what is being built.'
+      ]
+    },
+    teak: {
+      kicker: 'Design Guide · Craftsmanship',
+      title: 'Hand-Carved Teak vs. Veneer Panels for Doors & Mandirs',
+      img: 'img/m5.jpg',
+      paragraphs: [
+        'Seasoned solid teak is unmatched for deep 3D temple carvings, floral crests, settees and main door frames where structural longevity and tactile depth matter most.',
+        'Teak veneer over stable plywood or HDHMR is a practical, lighter alternative for expansive wall panelling, tall pooja shutters and wardrobes when matching wood grain across wide surfaces is the goal.',
+        'Many MTS homes combine both — solid carved teak crests paired with clean veneer frames — achieving heirloom character at a balanced budget.'
+      ]
+    }
+  };
+
+  function initGuides() {
+    var modal = $('#guideModal');
+    if (!modal) return;
+
+    function openGuide(key) {
+      var data = GUIDES[key];
+      if (!data) return;
+      $('#guideKicker').textContent = data.kicker;
+      $('#guideTitle').textContent = data.title;
+      $('#guideImg').src = data.img;
+      $('#guideImg').alt = data.title;
+      var textWrap = $('#guideText');
+      textWrap.innerHTML = '';
+      data.paragraphs.forEach(function (para) {
+        textWrap.appendChild(el('p', null, para));
+      });
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      $('#guideClose').focus();
+    }
+
+    function closeGuide() {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    $$('.guide-card').forEach(function (card) {
+      card.addEventListener('click', function () { openGuide(card.dataset.guide); });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openGuide(card.dataset.guide);
+        }
+      });
+    });
+
+    $('#guideClose').addEventListener('click', closeGuide);
+    $('#guideDoneBtn').addEventListener('click', closeGuide);
+    $('#guideEnquireBtn').addEventListener('click', function () {
+      closeGuide();
+      var enq = document.getElementById('enquire');
+      if (enq) enq.scrollIntoView({ behavior: 'smooth' });
+    });
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeGuide();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.hidden) closeGuide();
+    });
+  }
+
+  /* ---------- Floating WhatsApp Action ---------- */
+  function initFloatingActions() {
+    var waBtn = $('#fabWhatsApp');
+    if (!waBtn) return;
+    waBtn.addEventListener('click', function () {
+      var cfg = global.MTS_CONFIG || {};
+      var phone = (cfg.contact && cfg.contact.phone ? cfg.contact.phone : '').replace(/\D/g, '');
+      if (phone) {
+        var text = encodeURIComponent('Hi MTS Interior Designer, I would like to book a free interior consultation.');
+        global.open('https://wa.me/' + phone + '?text=' + text, '_blank', 'noopener');
+      } else {
+        var enq = document.getElementById('enquire');
+        if (enq) enq.scrollIntoView({ behavior: 'smooth' });
+        toast('Add your phone in js/config.js to enable WhatsApp chat — use the form below for now.');
+      }
+    });
+  }
+
   function initNavigation() {
     global.addEventListener('hashchange', route);
 
@@ -293,18 +513,37 @@
   }
 
   function initGallery() {
+    var gal = $('#gal');
+    var viewAllBtn = $('#viewAllGalleryBtn');
+
+    function applyFilter(filter) {
+      $$('.chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.f === filter)); });
+      if (gal) gal.classList.toggle('is-filtered', filter !== 'all');
+      $$('#gal figure').forEach(function (fig) {
+        var cats = (fig.dataset.cat || '').split(' ');
+        fig.hidden = !(filter === 'all' || cats.indexOf(filter) > -1);
+      });
+    }
+
     $$('.chip').forEach(function (chip) {
       chip.addEventListener('click', function () {
-        $$('.chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
-        var filter = chip.dataset.f;
-        $$('#gal figure').forEach(function (fig) {
-          var cats = (fig.dataset.cat || '').split(' ');
-          fig.hidden = !(filter === 'all' || cats.indexOf(filter) > -1);
-        });
+        applyFilter(chip.dataset.f);
       });
     });
 
-    var gal = $('#gal');
+    if (viewAllBtn) {
+      viewAllBtn.addEventListener('click', function () {
+        applyFilter('all');
+        if (gal) {
+          var first = $('figure', gal);
+          if (first) {
+            lastFocusedFig = first;
+            openLightbox(0);
+          }
+        }
+      });
+    }
+
     if (gal) {
       gal.addEventListener('click', function (e) {
         var fig = e.target.closest('figure');
@@ -746,8 +985,12 @@
     initContact();
     initTheme();
     initNavigation();
+    initHeroCarousel();
+    initCarousels();
     initGallery();
     initFinishPicker();
+    initGuides();
+    initFloatingActions();
     initAuthForms();
     initEnquiryForm();
     initDashboard();
