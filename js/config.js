@@ -13,7 +13,8 @@ window.MTS_CONFIG = {
   domain: 'mtsinteriorwork.com',
 
   contact: {
-    phone: '',   // e.g. '+91 98XXX XXXXX'
+    phone: '+91 98404 84920',
+    whatsapp: '+91 73051 11646',
     email: '',   // e.g. 'hello@mtsinteriorwork.com'
     address: ''  // e.g. 'Workshop & Studio, City, State'
   },

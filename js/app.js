@@ -59,9 +59,11 @@
     if (!list) return;
 
     list.innerHTML = '';
+    var waDigits = (c.whatsapp || c.phone || '').replace(/\D/g, '');
     var items = [
       { label: 'Website', value: cfg.domain || 'mtsinteriorwork.com', href: 'https://' + (cfg.domain || 'mtsinteriorwork.com') },
-      c.phone ? { label: 'Phone', value: c.phone, href: 'tel:' + c.phone.replace(/\s+/g, '') } : null,
+      c.phone ? { label: 'Call', value: c.phone, href: 'tel:' + c.phone.replace(/\s+/g, '') } : null,
+      c.whatsapp ? { label: 'WhatsApp', value: c.whatsapp, href: 'https://wa.me/' + waDigits } : null,
       c.email ? { label: 'Email', value: c.email, href: 'mailto:' + c.email } : null,
       c.address ? { label: 'Studio', value: c.address, href: null } : null
     ].filter(Boolean);
@@ -140,14 +142,7 @@
   /* ---------- Navigation & Hash Router ---------- */
   function renderNavAuth() {
     var wrap = $('#navAuth');
-    if (!wrap) return;
-    wrap.innerHTML = '';
-    if (global.MTSApi.getSession()) {
-      wrap.appendChild(el('a', { className: 'btn sm primary', href: '#dashboard' }, 'Dashboard'));
-    } else {
-      wrap.appendChild(el('a', { className: 'btn sm', href: '#login' }, 'Log in'));
-      wrap.appendChild(el('a', { className: 'btn sm primary', href: '#register' }, 'Register'));
-    }
+    if (wrap) wrap.innerHTML = '';
   }
 
   function closeMobileMenu() {
@@ -394,14 +389,14 @@
     if (!waBtn) return;
     waBtn.addEventListener('click', function () {
       var cfg = global.MTS_CONFIG || {};
-      var phone = (cfg.contact && cfg.contact.phone ? cfg.contact.phone : '').replace(/\D/g, '');
-      if (phone) {
+      var waNum = (cfg.contact && (cfg.contact.whatsapp || cfg.contact.phone) ? (cfg.contact.whatsapp || cfg.contact.phone) : '').replace(/\D/g, '');
+      if (waNum) {
         var text = encodeURIComponent('Hi MTS Interior Designer, I would like to book a free interior consultation.');
-        global.open('https://wa.me/' + phone + '?text=' + text, '_blank', 'noopener');
+        global.open('https://wa.me/' + waNum + '?text=' + text, '_blank', 'noopener');
       } else {
         var enq = document.getElementById('enquire');
         if (enq) enq.scrollIntoView({ behavior: 'smooth' });
-        toast('Add your phone in js/config.js to enable WhatsApp chat — use the form below for now.');
+        toast('Add your WhatsApp number in js/config.js to enable WhatsApp chat.');
       }
     });
   }
@@ -842,6 +837,37 @@
     var form = $('#enqForm');
     if (!form) return;
 
+    var enqUploadBtn = $('#enqUploadBtn');
+    var enqImgInput = $('#enqImgInput');
+    if (enqUploadBtn && enqImgInput) {
+      enqUploadBtn.addEventListener('click', function () {
+        enqImgInput.click();
+      });
+      enqImgInput.addEventListener('change', function () {
+        var file = enqImgInput.files && enqImgInput.files[0];
+        if (!file) return;
+        if (!file.type || file.type.indexOf('image/') !== 0) {
+          toast('Please select a valid image file (JPG, PNG, WEBP).');
+          return;
+        }
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          customDesignState.imageDataUrl = ev.target.result;
+          customDesignState.imageName = file.name;
+          var attachBox = $('#enqAttach');
+          var attachImg = $('#enqAttachImg');
+          var attachName = $('#enqAttachName');
+          var attachFinish = $('#enqAttachFinish');
+          if (attachImg) attachImg.src = customDesignState.imageDataUrl;
+          if (attachName) attachName.textContent = customDesignState.imageName;
+          if (attachFinish) attachFinish.textContent = customDesignState.finishName;
+          if (attachBox) attachBox.hidden = false;
+          toast('Reference image attached!');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var name = $('#eName').value.trim();
@@ -860,6 +886,22 @@
       var btn = $('#enqSubmit');
       btn.disabled = true;
 
+      var cfg = global.MTS_CONFIG || {};
+      var waNum = (cfg.contact && (cfg.contact.whatsapp || cfg.contact.phone) ? (cfg.contact.whatsapp || cfg.contact.phone) : '917305111646').replace(/\D/g, '');
+      var hasImage = Boolean(customDesignState.imageName);
+      var lines = [
+        'Hello MTS Interior Designer, new consultation enquiry:',
+        'Name: ' + name,
+        'Phone: ' + phone,
+        'Requirement: ' + type
+      ];
+      if (area) lines.push('Area: ' + area + ' sq ft');
+      if (note) lines.push('Details: ' + note);
+      if (hasImage) lines.push('Reference Image: ' + customDesignState.imageName + ' (attaching in chat)');
+
+      var waUrl = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(lines.join('\n'));
+      global.open(waUrl, '_blank', 'noopener');
+
       global.MTSApi.submitEnquiry({
         name: name,
         phone: phone,
@@ -869,15 +911,18 @@
         customFinish: customDesignState.finishName,
         customColorHex: customDesignState.colorHex,
         referenceImageName: customDesignState.imageName || null
-      }).then(function (res) {
-        var msg = res.mode === 'local'
-          ? 'Enquiry saved in this browser preview. Connect a backend in js/config.js to send live requests.'
-          : 'Enquiry sent. We will call you to schedule your site visit.';
+      }).then(function () {
+        var msg = hasImage
+          ? 'WhatsApp opened with your enquiry! Please attach your uploaded image (' + customDesignState.imageName + ') in the WhatsApp chat.'
+          : 'WhatsApp opened with your enquiry details. Tap Send in WhatsApp to complete.';
         $('#enqStatus').textContent = msg;
-        toast(res.mode === 'local' ? 'Saved locally (preview mode).' : 'Enquiry sent.');
+        toast('Opening WhatsApp enquiry...');
         form.reset();
         var attachBox = $('#enqAttach');
         if (attachBox) attachBox.hidden = true;
+        customDesignState.imageDataUrl = null;
+        customDesignState.imageName = null;
+        if (enqImgInput) enqImgInput.value = '';
       }).catch(function (err) {
         toast(err.message || 'Could not submit enquiry.');
       }).finally(function () {
