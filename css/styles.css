@@ -68,9 +68,9 @@ h2 em { font-style: italic; color: var(--olive); }
   gap: 1.5rem;
   box-shadow: 0 10px 30px rgba(30, 30, 30, 0.06);
 }
-.logo { display: inline-flex; align-items: center; gap: 0.6rem; }
-.logo-mark { width: 28px; height: 32px; display: inline-flex; align-items: center; }
-.logo-text { display: flex; flex-direction: column; line-height: 1.05; }
+.logo { display: inline-flex; align-items: center; gap: 0.7rem; }
+.logo-img { width: 46px; height: 46px; object-fit: contain; border-radius: 50%; flex-shrink: 0; }
+.logo-text { display: flex; flex-direction: column; line-height: 1.1; }
 .logo-text strong { font-family: var(--sans); font-size: 0.95rem; font-weight: 800; letter-spacing: 0.06em; }
 .logo-text small { font-family: var(--sans); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; color: var(--ink); }
 
