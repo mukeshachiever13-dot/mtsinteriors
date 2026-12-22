@@ -577,19 +577,168 @@
     });
   }
 
-  /* ---------- Interactive Finish Picker ---------- */
+  /* ---------- Interactive Finish Picker & Custom Image Upload ---------- */
+  var customDesignState = {
+    colorHex: '#1d4ed8',
+    finishName: 'Royal blue gloss',
+    imageDataUrl: null,
+    imageName: null,
+    tintPercent: 28
+  };
+
   function initFinishPicker() {
     var cab = $('#cab');
     var swName = $('#swName');
+    var customColorInput = $('#customColorInput');
+    var customColorDot = $('#customColorDot');
+    var customColorWrap = customColorInput ? customColorInput.closest('.sw-custom') : null;
+    var imgInput = $('#customImgInput');
+    var uploadBtn = $('#uploadImgBtn');
+    var resetBtn = $('#resetImgBtn');
+    var previewBox = $('#customPreview');
+    var previewImg = $('#customPreviewImg');
+    var previewTint = $('#customPreviewTint');
+    var previewBadge = $('#customPreviewBadge');
+    var tintControl = $('#tintControl');
+    var tintRange = $('#tintRange');
+    var tintVal = $('#tintVal');
+    var customNoteInput = $('#customNoteInput');
+    var sendBtn = $('#sendCustomEnqBtn');
+
+    function syncPreviewTint() {
+      if (!previewTint) return;
+      previewTint.style.backgroundColor = customDesignState.colorHex;
+      previewTint.style.opacity = String((customDesignState.tintPercent || 0) / 100);
+      if (previewBadge) {
+        previewBadge.textContent = customDesignState.finishName + ' (' + customDesignState.tintPercent + '% tint)';
+      }
+    }
+
+    function applyColor(hex, name, cut, trim, isCustom) {
+      customDesignState.colorHex = hex;
+      customDesignState.finishName = name;
+      if (cab) {
+        cab.style.setProperty('--finish', hex);
+        cab.style.setProperty('--cut-fill', cut || 'rgba(18, 6, 14, 0.65)');
+        cab.style.setProperty('--trim-stroke', trim || 'rgba(255, 255, 255, 0.3)');
+      }
+      if (swName) swName.textContent = name;
+      if (customColorWrap) customColorWrap.classList.toggle('is-active', Boolean(isCustom));
+      syncPreviewTint();
+    }
+
     $$('#sw button').forEach(function (btn) {
       btn.addEventListener('click', function () {
         $$('#sw button').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-        cab.style.setProperty('--finish', btn.dataset.c);
-        cab.style.setProperty('--cut-fill', btn.dataset.cut || 'rgba(18, 6, 14, 0.65)');
-        cab.style.setProperty('--trim-stroke', btn.dataset.trim || 'rgba(0, 0, 0, 0.38)');
-        swName.textContent = btn.dataset.n;
+        applyColor(btn.dataset.c, btn.dataset.n, btn.dataset.cut, btn.dataset.trim, false);
       });
     });
+
+    if (customColorInput) {
+      customColorInput.addEventListener('input', function () {
+        var hex = customColorInput.value;
+        $$('#sw button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+        if (customColorDot) customColorDot.style.background = hex;
+        applyColor(hex, 'Custom colour (' + hex.toUpperCase() + ')', 'rgba(15, 23, 42, 0.72)', 'rgba(255, 255, 255, 0.28)', true);
+      });
+    }
+
+    if (uploadBtn && imgInput) {
+      uploadBtn.addEventListener('click', function () {
+        imgInput.click();
+      });
+
+      imgInput.addEventListener('change', function () {
+        var file = imgInput.files && imgInput.files[0];
+        if (!file) return;
+        if (!file.type || file.type.indexOf('image/') !== 0) {
+          toast('Please select a valid image file (JPG, PNG, WEBP).');
+          return;
+        }
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          customDesignState.imageDataUrl = ev.target.result;
+          customDesignState.imageName = file.name;
+          if (previewImg) previewImg.src = customDesignState.imageDataUrl;
+          if (previewBox) previewBox.hidden = false;
+          if (cab) cab.hidden = true;
+          if (resetBtn) resetBtn.hidden = false;
+          if (tintControl) tintControl.hidden = false;
+          syncPreviewTint();
+          toast('Image uploaded! Pick a finish or adjust tint to customise.');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        customDesignState.imageDataUrl = null;
+        customDesignState.imageName = null;
+        if (imgInput) imgInput.value = '';
+        if (previewBox) previewBox.hidden = true;
+        if (cab) cab.hidden = false;
+        resetBtn.hidden = true;
+        if (tintControl) tintControl.hidden = true;
+      });
+    }
+
+    if (tintRange) {
+      tintRange.addEventListener('input', function () {
+        customDesignState.tintPercent = Number(tintRange.value) || 0;
+        if (tintVal) tintVal.textContent = customDesignState.tintPercent + '%';
+        syncPreviewTint();
+      });
+    }
+
+    if (sendBtn) {
+      sendBtn.addEventListener('click', function () {
+        var noteEl = $('#eNote');
+        var attachBox = $('#enqAttach');
+        var attachImg = $('#enqAttachImg');
+        var attachName = $('#enqAttachName');
+        var attachFinish = $('#enqAttachFinish');
+
+        var parts = ['Customised Finish: ' + customDesignState.finishName + ' (' + customDesignState.colorHex + ')'];
+        if (customDesignState.imageName) {
+          parts.push('Reference Image: ' + customDesignState.imageName + ' (Tint: ' + customDesignState.tintPercent + '%)');
+        }
+        if (customNoteInput && customNoteInput.value.trim()) {
+          parts.push('Notes: ' + customNoteInput.value.trim());
+        }
+
+        if (noteEl) noteEl.value = parts.join('\n');
+
+        if (attachBox) {
+          if (customDesignState.imageDataUrl) {
+            if (attachImg) attachImg.src = customDesignState.imageDataUrl;
+            if (attachName) attachName.textContent = customDesignState.imageName || 'Uploaded image';
+            if (attachFinish) attachFinish.textContent = customDesignState.finishName + ' · ' + customDesignState.tintPercent + '% tint';
+            attachBox.hidden = false;
+          } else {
+            attachBox.hidden = true;
+          }
+        }
+
+        var enqSection = document.getElementById('enquire');
+        if (enqSection) enqSection.scrollIntoView({ behavior: 'smooth' });
+        var nameInput = $('#eName');
+        if (nameInput) setTimeout(function () { nameInput.focus(); }, 450);
+        toast('Customisation added to your enquiry below!');
+      });
+    }
+
+    var attachRemove = $('#enqAttachRemove');
+    if (attachRemove) {
+      attachRemove.addEventListener('click', function () {
+        var attachBox = $('#enqAttach');
+        if (attachBox) attachBox.hidden = true;
+        customDesignState.imageDataUrl = null;
+        customDesignState.imageName = null;
+      });
+    }
+
+    syncPreviewTint();
   }
 
   /* ---------- Password Show/Hide & Strength ---------- */
@@ -716,7 +865,10 @@
         phone: phone,
         need: type,
         areaSqFt: area ? Number(area) : null,
-        details: note
+        details: note,
+        customFinish: customDesignState.finishName,
+        customColorHex: customDesignState.colorHex,
+        referenceImageName: customDesignState.imageName || null
       }).then(function (res) {
         var msg = res.mode === 'local'
           ? 'Enquiry saved in this browser preview. Connect a backend in js/config.js to send live requests.'
@@ -724,6 +876,8 @@
         $('#enqStatus').textContent = msg;
         toast(res.mode === 'local' ? 'Saved locally (preview mode).' : 'Enquiry sent.');
         form.reset();
+        var attachBox = $('#enqAttach');
+        if (attachBox) attachBox.hidden = true;
       }).catch(function (err) {
         toast(err.message || 'Could not submit enquiry.');
       }).finally(function () {
