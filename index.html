@@ -46,20 +46,100 @@
     </div>
   </header>
 
-  <!-- 1. FULL-BLEED LUXURY HERO (Screenshot 1) -->
+  <!-- 1. FULL-BLEED LUXURY HERO WITH CONSULTATION FORM -->
   <section class="hero-stage" id="heroSection" aria-label="Featured interior">
-    <img class="hero-bg" src="img/m6.jpg" alt="Ivory high-gloss pooja unit with backlit Ganesha motif and walnut frame">
+    <img class="hero-bg" src="img/hero.jpg" alt="Modern luxury living room interior with warm recessed lighting and custom TV unit">
     <div class="hero-scrim"></div>
-    <div class="wrap hero-bottom">
+    <div class="wrap hero-bottom hero-with-form">
       <div class="hero-left">
+        <span class="hero-tag">MTS Interior Designer</span>
         <h1>Creating Harmony<br>Through Design</h1>
+        <p class="hero-desc">Bespoke living rooms, CNC pooja units, modular kitchens and hand-carved solid teak interiors crafted to your exact space.</p>
+        <div class="hero-quick-links">
+          <a class="btn-white-arrow" href="tel:+919840484920">
+            Call +91 98404 84920
+          </a>
+          <a class="btn-olive" href="#home" data-jump="videoShowcase">
+            Watch Video ▷
+          </a>
+        </div>
       </div>
-      <div class="hero-right">
-        <p>Interior design is the art and science of enhancing your home spaces with bespoke pooja units, modular kitchens and hand-carved teak.</p>
-        <a class="btn-white-arrow" href="#home" data-jump="enquire">
-          Contact Us
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-        </a>
+
+      <div id="enquire">
+      <form class="enq-card hero-form-card" id="enqForm" novalidate>
+        <h3>Book your free consultation</h3>
+        <div class="row2">
+          <div class="fld">
+            <label for="eName">Name</label>
+            <input id="eName" autocomplete="name" placeholder="Your full name" required>
+            <span class="err" id="eNameE"></span>
+          </div>
+          <div class="fld">
+            <label for="ePhone">Phone</label>
+            <input id="ePhone" inputmode="tel" autocomplete="tel" placeholder="+91 98XXX XXXXX" required>
+            <span class="err" id="ePhoneE"></span>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="fld">
+            <label for="eType">What I need</label>
+            <select id="eType">
+              <option>Pooja unit</option>
+              <option>Modular kitchen</option>
+              <option>Living room &amp; TV unit</option>
+              <option>Wardrobes &amp; dressing</option>
+              <option>Carved teak &amp; furniture</option>
+              <option>Full home woodwork</option>
+            </select>
+          </div>
+          <div class="fld">
+            <label for="eArea">Area (sq ft)</label>
+            <input id="eArea" inputmode="numeric" placeholder="1200">
+            <span class="err" id="eAreaE"></span>
+          </div>
+        </div>
+        <div class="fld">
+          <label for="eNote">Details</label>
+          <textarea id="eNote" rows="2" placeholder="Pooja unit 4 ft wide, living room TV unit, modular kitchen..."></textarea>
+        </div>
+        <div class="fld">
+          <input type="file" id="enqImgInput" accept="image/*" hidden>
+          <button type="button" class="btn-outline" id="enqUploadBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Upload Reference Image
+          </button>
+        </div>
+        <div class="enq-attach" id="enqAttach" hidden>
+          <img id="enqAttachImg" alt="Attached custom design preview">
+          <div class="enq-attach-info">
+            <strong id="enqAttachName">Uploaded image</strong>
+            <span class="mono" id="enqAttachFinish"></span>
+          </div>
+          <button type="button" class="enq-attach-remove" id="enqAttachRemove" aria-label="Remove attached image">&times;</button>
+        </div>
+        <button class="btn-olive full" id="enqSubmit" type="submit">Send Enquiry on WhatsApp ↗</button>
+        <p class="form-status" id="enqStatus" role="status" aria-live="polite"></p>
+      </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO SHOWCASE SECTION -->
+  <section class="sec sec-cream" id="videoShowcase">
+    <div class="wrap">
+      <div class="video-split rv">
+        <div class="video-copy">
+          <span class="kicker">Project Walkthrough</span>
+          <h2>Experience Our <em>Craftsmanship</em></h2>
+          <p>Take a closer look at our finished interior work — precision joinery, warm lighting, custom finishes and hand-crafted details delivered on site.</p>
+          <div class="contact-list" id="contactList"></div>
+        </div>
+        <div class="video-frame">
+          <video controls playsinline preload="metadata" poster="img/hero.jpg">
+            <source src="img/showcase.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
       </div>
     </div>
   </section>
@@ -461,75 +541,6 @@
           <img loading="lazy" src="img/m5.jpg" alt="Hand-carved teak panels">
           <figcaption>Hand-carved teak panels</figcaption>
         </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10. ENQUIRY / WHATSAPP CONSULTATION FORM -->
-  <section class="sec sec-cream" id="enquire">
-    <div class="wrap">
-      <div class="enq-split">
-        <div class="rv">
-          <span class="kicker">Start a Project</span>
-          <h2>Tell us about your <em>space</em></h2>
-          <p class="enq-lead">Share your area and what you want built. We reply on WhatsApp with a free site-visit slot and a clear, itemised scope outline.</p>
-          <div class="contact-list" id="contactList"></div>
-        </div>
-
-        <form class="enq-card rv" id="enqForm" novalidate>
-          <h3>Book your free consultation</h3>
-          <div class="row2">
-            <div class="fld">
-              <label for="eName">Name</label>
-              <input id="eName" autocomplete="name" placeholder="Your full name" required>
-              <span class="err" id="eNameE"></span>
-            </div>
-            <div class="fld">
-              <label for="ePhone">Phone</label>
-              <input id="ePhone" inputmode="tel" autocomplete="tel" placeholder="+91 98XXX XXXXX" required>
-              <span class="err" id="ePhoneE"></span>
-            </div>
-          </div>
-          <div class="row2">
-            <div class="fld">
-              <label for="eType">What I need</label>
-              <select id="eType">
-                <option>Pooja unit</option>
-                <option>Modular kitchen</option>
-                <option>Wardrobes &amp; dressing</option>
-                <option>Carved teak &amp; furniture</option>
-                <option>Marble counter</option>
-                <option>Full home woodwork</option>
-              </select>
-            </div>
-            <div class="fld">
-              <label for="eArea">Area (sq ft)</label>
-              <input id="eArea" inputmode="numeric" placeholder="1200">
-              <span class="err" id="eAreaE"></span>
-            </div>
-          </div>
-          <div class="fld">
-            <label for="eNote">Details</label>
-            <textarea id="eNote" rows="3" placeholder="Pooja unit 4 ft wide, natural teak or ivory gloss with Ganesha cut-out"></textarea>
-          </div>
-          <div class="fld">
-            <input type="file" id="enqImgInput" accept="image/*" hidden>
-            <button type="button" class="btn-outline" id="enqUploadBtn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-              Upload Reference Image
-            </button>
-          </div>
-          <div class="enq-attach" id="enqAttach" hidden>
-            <img id="enqAttachImg" alt="Attached custom design preview">
-            <div class="enq-attach-info">
-              <strong id="enqAttachName">Uploaded image</strong>
-              <span class="mono" id="enqAttachFinish"></span>
-            </div>
-            <button type="button" class="enq-attach-remove" id="enqAttachRemove" aria-label="Remove attached image">&times;</button>
-          </div>
-          <button class="btn-olive full" id="enqSubmit" type="submit">Send Enquiry on WhatsApp ↗</button>
-          <p class="form-status" id="enqStatus" role="status" aria-live="polite"></p>
-        </form>
       </div>
     </div>
   </section>
