@@ -16,6 +16,7 @@
   --mono: 'DM Mono', monospace;
 }
 
+[hidden] { display: none !important; }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -176,8 +177,19 @@ h2 em { font-style: italic; color: var(--olive); }
 }
 .hero-form-card {
   color: var(--ink);
+  background: rgba(255, 253, 245, 0.86);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
-  padding: 1.75rem !important;
+  padding: 1.5rem !important;
+  max-width: 460px;
+  justify-self: end;
+  width: 100%;
+}
+.hero-form-card .fld input,
+.hero-form-card .fld select,
+.hero-form-card .fld textarea {
+  background: rgba(255, 255, 255, 0.82);
 }
 .hero-form-card h3 { font-size: 1.35rem; margin-bottom: 1rem; }
 .hero-form-card .fld { margin-bottom: 0.75rem; }
