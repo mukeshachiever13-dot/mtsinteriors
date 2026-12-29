@@ -175,21 +175,56 @@ h2 em { font-style: italic; color: var(--olive); }
   gap: 0.85rem;
   align-items: center;
 }
-.hero-form-card {
-  color: var(--ink);
-  background: rgba(255, 253, 245, 0.86);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
-  padding: 1.5rem !important;
+.enq-card.hero-form-card {
+  color: var(--white);
+  background: rgba(18, 18, 16, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.32);
+  padding: 1.5rem;
   max-width: 460px;
   justify-self: end;
   width: 100%;
 }
-.hero-form-card .fld input,
-.hero-form-card .fld select,
-.hero-form-card .fld textarea {
-  background: rgba(255, 255, 255, 0.82);
+.enq-card.hero-form-card h3,
+.enq-card.hero-form-card .fld label {
+  color: var(--white);
+}
+.enq-card.hero-form-card .fld input,
+.enq-card.hero-form-card .fld select,
+.enq-card.hero-form-card .fld textarea {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: var(--white);
+}
+.enq-card.hero-form-card .fld input::placeholder,
+.enq-card.hero-form-card .fld textarea::placeholder {
+  color: rgba(255, 255, 255, 0.72);
+}
+.enq-card.hero-form-card .fld select option {
+  background: #1e1e1e;
+  color: var(--white);
+}
+.enq-card.hero-form-card .btn-outline {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: var(--white);
+}
+.enq-card.hero-form-card .btn-outline:hover {
+  background: var(--white);
+  color: var(--ink);
+}
+.enq-card.hero-form-card .enq-attach {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: var(--white);
+}
+.enq-card.hero-form-card .enq-attach-remove {
+  color: var(--white);
+}
+.enq-card.hero-form-card .form-status {
+  color: #d9f0b0;
 }
 .hero-form-card h3 { font-size: 1.35rem; margin-bottom: 1rem; }
 .hero-form-card .fld { margin-bottom: 0.75rem; }
